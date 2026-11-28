@@ -13,6 +13,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.system.MemoryStack;
 
+import com.hbm_m.client.render.shader.ShaderBindResync;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.space_m.SpaceMod;
 import com.space_m.main.SpaceRegistry;
@@ -130,6 +131,8 @@ public final class SkyShader {
         if (!hasLoaded) return;
         if (SkyGL.activeShader == this) SkyGL.activeShader = null;
         GameRenderer.getPositionShader().clear();
+        ShaderBindResync.markForeignProgramBind();
+        ShaderBindResync.invalidateStaticProgramCache();
     }
 
     /** Uebergibt {@code gl_ModelViewProjectionMatrix} (aktueller {@link SkyGL}-Stapel, Projektion von RenderSystem). */

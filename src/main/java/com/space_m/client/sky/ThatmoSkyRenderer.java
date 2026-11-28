@@ -316,6 +316,7 @@ public class ThatmoSkyRenderer extends CelestialSkyRenderer {
             SkyGL.bind(SkyObjModel.SAT_RAIL_TEX);
             SkyObjModel.SAT_RAIL.renderAll();
             SkyGL.clearDepth();
+            SkyGL.disableDepthTest();
             SkyGL.enableBlend();
             SkyGL.pop();
 

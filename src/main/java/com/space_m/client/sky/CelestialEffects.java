@@ -3,6 +3,7 @@ package com.space_m.client.sky;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import com.hbm_m.client.render.shader.ShaderBindResync;
 import com.mojang.blaze3d.systems.RenderSystem;
 //? if < 1.21.1 {
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -88,6 +89,9 @@ public class CelestialEffects extends DimensionSpecialEffects {
             SkyDispatch.logOnce("sky", e);
         } finally {
             SkyGL.reset();
+            ShaderBindResync.invalidateBlendModeCache();
+            ShaderBindResync.forceHonestBlendState();
+            ShaderBindResync.invalidateStaticProgramCache();
             SkyDispatch.popModelView();
             setupFog.run();
         }

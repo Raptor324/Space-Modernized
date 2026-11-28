@@ -36,6 +36,8 @@ public final class SkyGL {
 
     /** Aktiver Rohshader ({@link SkyShader#use()}), sonst null = Vanilla-Shader. */
     static SkyShader activeShader;
+    static boolean blendEnabled = false;
+    static int blendDstRgb = GL11.GL_ONE_MINUS_SRC_ALPHA;
 
     // ── Lebenszyklus ──
 
@@ -47,6 +49,8 @@ public final class SkyGL {
         texture2D = true;
         boundTexture = null;
         activeShader = null;
+        blendEnabled = false;
+        blendDstRgb = GL_ONE_MINUS_SRC_ALPHA;
     }
 
     // ── Matrix ──
@@ -105,15 +109,15 @@ public final class SkyGL {
 
     // ── Blend / Tiefe / Cull ──
 
-    public static void enableBlend() { RenderSystem.enableBlend(); }
+    public static void enableBlend() { blendEnabled = true; RenderSystem.enableBlend(); }
 
-    public static void disableBlend() { RenderSystem.disableBlend(); }
+    public static void disableBlend() { blendEnabled = false; RenderSystem.disableBlend(); }
 
     /** {@code GL11.glBlendFunc(src, dst)}. */
-    public static void blendFunc(int src, int dst) { RenderSystem.blendFunc(src, dst); }
+    public static void blendFunc(int src, int dst) { blendDstRgb = dst; RenderSystem.blendFunc(src, dst); }
 
     /** {@code OpenGlHelper.glBlendFunc(src, dst, srcA, dstA)}. */
-    public static void blendFunc(int src, int dst, int srcA, int dstA) { RenderSystem.blendFuncSeparate(src, dst, srcA, dstA); }
+    public static void blendFunc(int src, int dst, int srcA, int dstA) { blendDstRgb = dst; RenderSystem.blendFuncSeparate(src, dst, srcA, dstA); }
 
     public static void depthMask(boolean b) { RenderSystem.depthMask(b); }
 
@@ -135,6 +139,8 @@ public final class SkyGL {
 
     /** Standard nach dem Himmel: Blend aus, Standard-Blendfunktion, Farbe weiss, Tiefe schreibbar. */
     public static void reset() {
+        blendEnabled = false;
+        blendDstRgb = GL_ONE_MINUS_SRC_ALPHA;
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();

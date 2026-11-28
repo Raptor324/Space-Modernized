@@ -8,6 +8,8 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.system.MemoryUtil;
 
+import com.hbm_m.client.render.shader.PackAdditiveQueue;
+import com.hbm_m.client.render.shader.ShaderCompatibilityDetector;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -97,6 +99,32 @@ public final class SkyTess {
             default -> VertexFormat.Mode.QUADS;
         };
         SkyShader raw = SkyGL.activeShader;
+        if (raw == null && SkyGL.texture2D && SkyGL.boundTexture != null
+                && SkyGL.blendEnabled && SkyGL.blendDstRgb == SkyGL.GL_ONE
+                && ShaderCompatibilityDetector.isExternalShaderActive()
+                && PackAdditiveQueue.engaged()) {
+            float[] verts = new float[count * 12];
+            for (int i = 0; i < count; i++) {
+                int so = i * 9;
+                int doff = i * 12;
+                verts[doff] = data[so];
+                verts[doff + 1] = data[so + 1];
+                verts[doff + 2] = data[so + 2];
+                verts[doff + 3] = data[so + 3];
+                verts[doff + 4] = data[so + 4];
+                verts[doff + 5] = data[so + 5];
+                verts[doff + 6] = data[so + 6];
+                verts[doff + 7] = data[so + 7];
+                verts[doff + 8] = data[so + 8];
+                verts[doff + 9] = 0.0F;
+                verts[doff + 10] = 1.0F;
+                verts[doff + 11] = 0.0F;
+            }
+            PackAdditiveQueue.pushWithDepthMode(SkyGL.boundTexture, mode, SkyGL.pose(), verts, verts.length,
+                    PackAdditiveQueue.DEPTH_MODE_SKY);
+            count = 0;
+            return;
+        }
         Matrix4f m = raw != null ? new Matrix4f() : SkyGL.pose();
         if (raw != null) raw.applyMatrices();
         else RenderSystem.setShader(SkyGL.texture2D ? GameRenderer::getPositionTexColorShader : GameRenderer::getPositionColorShader);

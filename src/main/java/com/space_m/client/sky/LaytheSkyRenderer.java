@@ -17,7 +17,7 @@ public class LaytheSkyRenderer extends CelestialSkyRenderer {
         float[] sunsetColor = provider.calcSunriseSunsetColors(world, world.getTimeOfDay(partialTicks), partialTicks);
 
         if (sunsetColor != null) {
-            SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE_MINUS_CONSTANT_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ZERO); // The magic sauce
+            SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ONE, SkyGL.GL_ZERO); // The magic sauce
 
             float[] anaglyphColor = sunsetColor;
             byte segments = 16;

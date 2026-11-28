@@ -203,8 +203,6 @@ public class CelestialSkyRenderer {
                     SkyGL.push();
                     {
 
-                        render3DModel(partialTicks, world, mc);
-
                         SkyGL.translate(projectile.getTranslateX() + 70, projectile.getTranslateY(), projectile.getTranslateZ() + 50);
                         SkyGL.scale(thing, thing, thing);
                         SkyGL.rotate(90.0, -10.0, -1.0, 50.0);
@@ -468,7 +466,7 @@ public class CelestialSkyRenderer {
                     SkyGL.bind(surfaceTexture);
                     SkyGL.color(0.5F + rand.nextFloat() * 0.5F, 0.5F + rand.nextFloat() * 0.5F, 0.5F + rand.nextFloat() * 0.5F, rand.nextFloat() * sunsetColor[3] * 4.0F);
 
-                    SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE_MINUS_CONSTANT_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ZERO);
+                    SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ONE, SkyGL.GL_ZERO);
 
                     SkyTess.startDrawing(SkyTess.POINTS);
                     for (int i = 0; i < 1024; i++) {
@@ -647,34 +645,25 @@ public class CelestialSkyRenderer {
 
             SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ONE, SkyGL.GL_ZERO);
         } else {
-            // Some blanking to conceal the stars
-            SkyGL.disableTexture();
-            SkyGL.color(0.0F, 0.0F, 0.0F, 1.0F);
+            if (swarmCount > 0) {
+                // Draw the sun to the depth buffer to block swarm members that are behind
+                SkyGL.disableTexture();
+                SkyGL.depthMask(true);
+                SkyGL.colorMask(false, false, false, false);
+                SkyGL.color(0.0F, 0.0F, 0.0F, 1.0F);
 
-            SkyTess.startDrawingQuads();
-            SkyTess.addVertex(-sunSize, 99.9D, -sunSize);
-            SkyTess.addVertex(sunSize, 99.9D, -sunSize);
-            SkyTess.addVertex(sunSize, 99.9D, sunSize);
-            SkyTess.addVertex(-sunSize, 99.9D, sunSize);
-            SkyTess.draw();
+                SkyTess.startDrawingQuads();
+                SkyTess.addVertex(-sunSize * 0.25D, 100.1D, -sunSize * 0.25D);
+                SkyTess.addVertex(sunSize * 0.25D, 100.1D, -sunSize * 0.25D);
+                SkyTess.addVertex(sunSize * 0.25D, 100.1D, sunSize * 0.25D);
+                SkyTess.addVertex(-sunSize * 0.25D, 100.1D, sunSize * 0.25D);
+                SkyTess.draw();
 
-            // Draw the sun to the depth buffer to block swarm members that are behind
-            // (Original: Farbe 0/0/0/0; der Kern-Shader verwirft Alpha 0 -> nur Tiefe ueber colorMask schreiben)
-            SkyGL.depthMask(true);
-            SkyGL.colorMask(false, false, false, false);
-            SkyGL.color(0.0F, 0.0F, 0.0F, 1.0F);
+                SkyGL.colorMask(true, true, true, true);
+                SkyGL.depthMask(false);
+                SkyGL.enableTexture();
+            }
 
-            SkyTess.startDrawingQuads();
-            SkyTess.addVertexWithUV(-sunSize * 0.25D, 100.1D, -sunSize * 0.25D, 0.0D, 0.0D);
-            SkyTess.addVertexWithUV(sunSize * 0.25D, 100.1D, -sunSize * 0.25D, 1.0D, 0.0D);
-            SkyTess.addVertexWithUV(sunSize * 0.25D, 100.1D, sunSize * 0.25D, 1.0D, 1.0D);
-            SkyTess.addVertexWithUV(-sunSize * 0.25D, 100.1D, sunSize * 0.25D, 0.0D, 1.0D);
-            SkyTess.draw();
-
-            SkyGL.colorMask(true, true, true, true);
-            SkyGL.depthMask(false);
-
-            SkyGL.enableTexture();
             SkyGL.color(1.0F, 1.0F, 1.0F, visibility);
 
             SkyGL.bind(SolarSystem.kerbol.texture);
@@ -700,14 +689,16 @@ public class CelestialSkyRenderer {
             SkyTess.addVertexWithUV(-coronaSize, 99.9D, coronaSize, 0.0D, 1.0D);
             SkyTess.draw();
 
-            // Draw the swarm members with depth occlusion
-            // We do this last so we can render transparency against the sun
-            renderSwarm(partialTicks, world, mc, sunSize * 0.5, swarmCount);
+            if (swarmCount > 0) {
+                // Draw the swarm members with depth occlusion
+                // We do this last so we can render transparency against the sun
+                renderSwarm(partialTicks, world, mc, sunSize * 0.5, swarmCount);
 
-            // Clear and disable the depth buffer once again, buffer has to be writable to clear it
-            SkyGL.depthMask(true);
-            SkyGL.clearDepth();
-            SkyGL.depthMask(false);
+                // Clear and disable the depth buffer once again, buffer has to be writable to clear it
+                SkyGL.depthMask(true);
+                SkyGL.clearDepth();
+                SkyGL.depthMask(false);
+            }
         }
     }
 
@@ -729,8 +720,6 @@ public class CelestialSkyRenderer {
 
         swarmShader.setUniform1f("iTime", time);
 
-        int offsetLocation = swarmShader.getUniformLocation("iOffset");
-
         SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE_MINUS_SRC_ALPHA);
         SkyGL.color(0.0F, 0.0F, 0.0F, Mth.clamp(swarmScreenSize, 0, 1));
 
@@ -747,8 +736,6 @@ public class CelestialSkyRenderer {
 
                 SkyTess.startDrawing(SkyTess.POINTS);
                 for (int i = 0; i < swarmCount; i += 3) {
-                    swarmShader.setUniform1f(offsetLocation, i);
-
                     float t = i + time;
                     double x = Math.cos(t);
                     double z = Math.sin(t);
@@ -768,8 +755,6 @@ public class CelestialSkyRenderer {
 
                 SkyTess.startDrawing(SkyTess.POINTS);
                 for (int i = 1; i < swarmCount; i += 3) {
-                    swarmShader.setUniform1f(offsetLocation, i);
-
                     float t = i + time;
                     double x = Math.cos(t);
                     double z = Math.sin(t);
@@ -789,8 +774,6 @@ public class CelestialSkyRenderer {
 
                 SkyTess.startDrawing(SkyTess.POINTS);
                 for (int i = 2; i < swarmCount; i += 3) {
-                    swarmShader.setUniform1f(offsetLocation, i);
-
                     float t = i + time;
                     double x = Math.cos(t);
                     double z = Math.sin(t);
