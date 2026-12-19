@@ -9,7 +9,6 @@ import com.hbm_m.api.block.IToolable;
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
 import com.hbm_m.interfaces.IItemFluidIdentifier;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
@@ -19,7 +18,6 @@ import com.space_m.celestial.CelestialBody;
 import com.space_m.celestial.trait.CBT_Atmosphere;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -43,7 +41,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Darstellung {@code RenderAtmosphericCompressor} (BER, drehender Luefter).
  * Original-Klasse: BlockAtmosphericCompressor
  */
-public class AtmosphericCompressorBlock extends DummyableMachineBlock implements ILookOverlay, IToolable {
+public class AtmosphericCompressorBlock extends DummyableMachineBlock implements IToolable {
 
     public AtmosphericCompressorBlock(Properties properties) {
         super(properties);
@@ -76,26 +74,6 @@ public class AtmosphericCompressorBlock extends DummyableMachineBlock implements
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof AtmosphericCompressorBlockEntity tower)) return;
-
-        List<Component> text = new ArrayList<>();
-        if (!CelestialBody.hasTrait(world, CBT_Atmosphere.class)) {
-            text.add(Component.literal("ERROR: ").withStyle(ChatFormatting.RED)
-                    .append(Component.literal("CANNOT COLLECT IN VACUUM").withStyle(ChatFormatting.RESET)));
-        } else {
-            text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(tower.getEnergyStored()) + "HE")
-                    .withStyle(tower.getEnergyStored() < tower.getMaxEnergyStored() / 20 ? ChatFormatting.RED : ChatFormatting.GREEN));
-            text.add(Component.literal("<- ").withStyle(ChatFormatting.RED)
-                    .append(Component.literal("").withStyle(ChatFormatting.RESET)
-                            .append(FluidType.forFluid(tower.tank.getTankType()).getLocalizedName())
-                            .append(": " + tower.tank.getFill() + "/" + tower.tank.getMaxFill() + "mB")));
-        }
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     /** Original {@code onScrew}: nur Schraubenzieher, wechselt auf das naechste Gas der Atmosphaere. */

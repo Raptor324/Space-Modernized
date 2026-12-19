@@ -27,11 +27,11 @@ import net.minecraft.world.phys.AABB;
  * ({@code NITROGEN}, 5 000 mB) im Verhaeltnis 50:1.
  *
  * <p>Je Tick, wenn {@code power >= maxPower/100} (10 000 HE), {@code power > 200}, mindestens 100 mB Luft und Platz im
- * Stickstofftank: {@code convert = min(nitrogen.max, air.fill) / 50}, begrenzt auf den freien Platz; Luft
+ * Stickstofftank: {@code convert = min(liquid_nitrogen.max, air.fill) / 50}, begrenzt auf den freien Platz; Luft
  * {@code - convert*50}, Stickstoff {@code + convert}, Energie {@code - maxPower/100}. Puffer 1 000 000 HE.
  * Luft wird an den acht Sockelnachbarn abonniert, Stickstoff dorthin geliefert ({@code getConPos} des Deuterium-Turms).
  *
- * <p>Abweichung (technisch noetig): Stickstoff ist ein Space-Fluid (R4, {@code space_m:nitrogen}); solange es nicht
+ * <p>Abweichung (technisch noetig): Stickstoff ist ein Space-Fluid (R4, {@code space_m:liquid_nitrogen}); solange es nicht
  * registriert ist, bleibt der Turm stehen statt ein typloses Fluid zu erzeugen.
  * Original-Klasse: TileEntityAtmoTower
  */

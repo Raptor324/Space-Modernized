@@ -38,10 +38,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * </ul>
  * Der Block-Entity ist HBMs Klasse; die {@link IPropulsion}-Seite haelt {@link Engine} (im Feld {@code addonState}).
  * {@code soundtime} und {@code fuelCost} (Original {@code serialize}) laufen ueber {@code addonData} zum Client.
- *
- * <p>Abweichung: HBMs Block-Entity meldet sein Entfernen nicht an das Addon (Original {@code invalidate}/
- * {@code onChunkUnload} -> {@code unregisterPropulsion}). Ein entferntes Triebwerk zaehlt deshalb nicht mehr
- * (Schub 0, keine Bedingungen) - Wunsch W-R9B4-1 ({@code Lpw2Hooks.onRemoved}).
+ * {@link #onRemoved} entspricht dem Original {@code invalidate}/{@code onChunkUnload} ({@code unregisterPropulsion},
+ * Klang stoppen); {@link #descriptionId} liefert den Space-Namen statt von HBMs Rohschluessel.
  * Original-Klasse: TileEntityMachineLPW2
  */
 public final class Lpw2Thruster implements Lpw2Hooks {
@@ -61,6 +59,24 @@ public final class Lpw2Thruster implements Lpw2Hooks {
     @Override
     public boolean active() {
         return true;
+    }
+
+    /** W-R9B4-2: Space-Name ("LPW-2 Station Thruster") statt HBMs Rohschluessel {@code tile.machine_lpw2.name}. */
+    @Override
+    public String descriptionId() {
+        return NAME_KEY;
+    }
+
+    /** Original {@code invalidate}/{@code onChunkUnload}: {@code unregisterPropulsion} und Klang stoppen. */
+    @Override
+    public void onRemoved(MachineLpw2BlockEntity be) {
+        if (be.getLevel() != null && !be.getLevel().isClientSide) {
+            if (be.addonState instanceof Engine engine && engine.be == be) {
+                engine.registration.remove(engine);
+            }
+        } else {
+            EnvExecutor.runInEnv(Env.CLIENT, () -> () -> com.space_m.orbit.propulsion.client.PropulsionClientEffects.stop(be));
+        }
     }
 
     @Override
@@ -147,14 +163,18 @@ public final class Lpw2Thruster implements Lpw2Hooks {
         return PropulsionUtil.dir(be.getBlockState()) == Direction.SOUTH;
     }
 
-    /** Original {@code getConPos}: {@code x +- dir*4 - rot}, y+3, Richtung {@code rot} bzw. {@code rot.getOpposite()}. */
+    /**
+     * Original {@code getPorts}: {@code PortDef.make(x +- dir*3 - rot, y+3, dir)}; {@code PortDef.make} versetzt die
+     * Verbindung nochmal um {@code dir}, also {@code x +- dir*4 - rot}, y+3, Richtung {@code dir} bzw.
+     * {@code dir.getOpposite()}.
+     */
     static PropulsionUtil.DirPos[] getConPos(BlockEntity be) {
         Direction dir = PropulsionUtil.dir(be.getBlockState());
         Direction rot = PropulsionUtil.rot(dir);
         BlockPos p = be.getBlockPos();
         return new PropulsionUtil.DirPos[] {
-                new PropulsionUtil.DirPos(p.offset(dir.getStepX() * 4 - rot.getStepX(), 3, dir.getStepZ() * 4 - rot.getStepZ()), rot),
-                new PropulsionUtil.DirPos(p.offset(-dir.getStepX() * 4 - rot.getStepX(), 3, -dir.getStepZ() * 4 - rot.getStepZ()), rot.getOpposite())
+                new PropulsionUtil.DirPos(p.offset(dir.getStepX() * 4 - rot.getStepX(), 3, dir.getStepZ() * 4 - rot.getStepZ()), dir),
+                new PropulsionUtil.DirPos(p.offset(-dir.getStepX() * 4 - rot.getStepX(), 3, -dir.getStepZ() * 4 - rot.getStepZ()), dir.getOpposite())
         };
     }
 

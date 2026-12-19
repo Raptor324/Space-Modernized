@@ -74,6 +74,7 @@ void main() {
 	vec3 col = vec3(0.0);
 	float alpha = 1.0;
 	float noncaptured = 1.0;
+	float rLast = 1.0;
 
 	vec3 c1 = vec3(0.5, 0.35, 0.1);
 	vec3 c2 = vec3(1.0, 0.8, 0.6);
@@ -103,6 +104,7 @@ void main() {
 		col += vec3(1.0,0.9,0.7) * (3.0/vec3(dot(bhv,bhv))) * 0.0008 * noncaptured * clamp(r, 0.8, 0.9);
 		col -= 0.0004;
 
+		rLast = r;
 		if(r < 0.5) {
 			alpha = 1.0;
 		} else {
@@ -110,5 +112,11 @@ void main() {
 		}
 	}
 
-	fragColor = vec4(smoothstep(0.1, 0.6, col.r), smoothstep(0.5, 0.9, col.g), smoothstep(0.1, 0.9, col.b),alpha);
+	float edgeDist = length(texCoord0.xy * 2.0 - 1.0);
+	float edgeFade = 1.0 - smoothstep(0.60, 0.98, edgeDist);
+	vec3 outRgb = vec3(smoothstep(0.1, 0.6, col.r), smoothstep(0.5, 0.9, col.g), smoothstep(0.1, 0.9, col.b));
+	float outAlpha = clamp(alpha, 0.0, 1.0) * edgeFade;
+	// Avoid dark quad halo where RGB is zero but alpha is non-zero outside the event horizon
+	if (rLast >= 0.5) outAlpha *= smoothstep(0.02, 0.15, max(outRgb.r, max(outRgb.g, outRgb.b)));
+	fragColor = vec4(outRgb, outAlpha);
 }

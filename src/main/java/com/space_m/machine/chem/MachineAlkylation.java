@@ -7,12 +7,10 @@ import org.jetbrains.annotations.Nullable;
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
 import com.hbm_m.interfaces.IItemFluidIdentifier;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -35,7 +33,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Strom und den belegten Tanks.
  * Original-Klasse: MachineAlkylation
  */
-public class MachineAlkylation extends DummyableMachineBlock implements ILookOverlay {
+public class MachineAlkylation extends DummyableMachineBlock {
 
     public MachineAlkylation(Properties properties) {
         super(properties);
@@ -103,21 +101,6 @@ public class MachineAlkylation extends DummyableMachineBlock implements ILookOve
         } else {
             return InteractionResult.SUCCESS;
         }
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineAlkylation alkylation)) return;
-
-        List<Component> text = ChemUtil.lines();
-        text.add(ChemUtil.powerLine(alkylation.getEnergyStored(), alkylation.getEnergyStored() < alkylation.getMaxEnergyStored() / 20));
-
-        for (int i = 0; i < alkylation.tanks.length; i++) {
-            if (ChemUtil.isNone(alkylation.tanks[i].getTankType())) continue;
-            text.add(ChemUtil.tankLine(alkylation.tanks[i], i < 2));
-        }
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     //? if >1.20.1 {

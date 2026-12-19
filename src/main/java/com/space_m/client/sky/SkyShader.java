@@ -130,6 +130,10 @@ public final class SkyShader {
     public void stop() {
         if (!hasLoaded) return;
         if (SkyGL.activeShader == this) SkyGL.activeShader = null;
+        if (SkyIrisComposite.isCapturing()) {
+            GL20.glUseProgram(0);
+            return;
+        }
         GameRenderer.getPositionShader().clear();
         ShaderBindResync.markForeignProgramBind();
         ShaderBindResync.invalidateStaticProgramCache();

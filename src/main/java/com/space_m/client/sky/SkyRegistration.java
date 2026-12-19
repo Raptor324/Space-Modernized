@@ -1,6 +1,5 @@
 package com.space_m.client.sky;
 
-import com.space_m.SpaceMod;
 import com.space_m.blockentity.SpaceBlockEntities;
 import com.space_m.celestial.CelestialEnvironment;
 import com.space_m.client.orrery.OrreryRenderer;
@@ -8,12 +7,10 @@ import com.space_m.dim.SpaceDimensions;
 import com.space_m.main.SpaceRegistry;
 
 import dev.architectury.event.events.client.ClientTickEvent;
-import dev.architectury.registry.ReloadListenerRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.level.Level;
 //? if forge {
@@ -55,11 +52,13 @@ public final class SkyRegistration {
         @SuppressWarnings("removal")
         net.minecraftforge.eventbus.api.IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(SkyRegistration::onRegisterEffects);
+        modBus.addListener(SkyRegistration::onRegisterReloadListeners);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, ViewportEvent.ComputeFogColor.class, SkyRegistration::onFogColor);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, ViewportEvent.RenderFog.class, SkyRegistration::onRenderFog);
         //?} elif neoforge {
         /*net.neoforged.bus.api.IEventBus modBus = net.neoforged.fml.ModLoadingContext.get().getActiveContainer().getEventBus();
         modBus.addListener(SkyRegistration::onRegisterEffects);
+        modBus.addListener(SkyRegistration::onRegisterReloadListeners);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, ViewportEvent.ComputeFogColor.class, SkyRegistration::onFogColor);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, ViewportEvent.RenderFog.class, SkyRegistration::onRenderFog);
         *///?}
@@ -73,25 +72,42 @@ public final class SkyRegistration {
 
     /** Im Client-Setup (Registries stehen): Planetarium-Renderer. */
     public static void setup() {
-        // Erst hier: im Mod-Konstruktor gibt es im Datagen-Lauf (Dist CLIENT, aber kein Minecraft) keinen Ressourcenmanager
-        if (net.minecraft.client.Minecraft.getInstance() != null) {
-            ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, (ResourceManagerReloadListener) manager -> {
-                SkyShaders.reload();
-                SkyObjModel.PLANE.reset();
-                SkyObjModel.SPHERE_V2.reset();
-                SkyObjModel.SAT_RAIL.reset();
-            }, SpaceMod.id("sky"));
-        }
         BlockEntityRendererRegistry.register(SpaceBlockEntities.ORRERY.get(), OrreryRenderer::new);
     }
+
+    /**
+     * Ressourcen-Reload im richtigen Event anmelden (vorher in {@code setup()} auf dem Worker-Thread,
+     * ModernFix: "registerReloadListener called on wrong thread" -> ohne ModernFix sporadische Concurrency-Crashes).
+     */
+    //? if forge {
+    private static void onRegisterReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> {
+            SkyShaders.reload();
+            SkyObjModel.PLANE.reset();
+            SkyObjModel.SPHERE_V2.reset();
+            SkyObjModel.SAT_RAIL.reset();
+        });
+    }
+    //?} elif neoforge {
+    /*private static void onRegisterReloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> {
+            SkyShaders.reload();
+            SkyObjModel.PLANE.reset();
+            SkyObjModel.SPHERE_V2.reset();
+            SkyObjModel.SAT_RAIL.reset();
+        });
+    }
+    *///?}
 
     // ── Effekte ──
 
     private static void onRegisterEffects(RegisterDimensionSpecialEffectsEvent event) {
         // Kerbin = Oberwelt (Vanilla-Wolkenhoehe 192 der 1.18+-Oberwelt)
-        event.register(ResourceLocation.fromNamespaceAndPath("minecraft", "overworld"),
-                new CelestialEffects(DimensionSpecialEffects.OverworldEffects.CLOUD_LEVEL, new CelestialSkyProvider(),
-                        new CelestialSkyRenderer(), new DimensionSpecialEffects.OverworldEffects()));
+        if (com.space_m.config.SpaceConfig.get().overrideOverworldSky) {
+            event.register(ResourceLocation.fromNamespaceAndPath("minecraft", "overworld"),
+                    new CelestialEffects(DimensionSpecialEffects.OverworldEffects.CLOUD_LEVEL, new CelestialSkyProvider(),
+                            new CelestialSkyRenderer(), new DimensionSpecialEffects.OverworldEffects()));
+        }
 
         for (ResourceKey<Level> dim : SpaceDimensions.ALL) {
             String name = dim.location().getPath();

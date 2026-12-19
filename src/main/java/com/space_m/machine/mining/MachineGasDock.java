@@ -7,12 +7,10 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.space_m.machine.chem.ChemUtil;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -31,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Overlay: Gastank ({@code <-} rot) und die beiden Treibstofftanks ({@code ->} gruen).
  * Original-Klasse: MachineGasDock
  */
-public class MachineGasDock extends DummyableMachineBlock implements ILookOverlay {
+public class MachineGasDock extends DummyableMachineBlock {
 
     /** Original {@code setBlockBounds(0, 0, 0, 1, 12/16, 1)} fuer jede der 3x3 Zellen, als Masterform um die Kernecke. */
     private static final VoxelShape BOUNDS = Shapes.box(-1.0D, 0.0D, -1.0D, 2.0D, 12.0D / 16.0D, 2.0D);
@@ -73,18 +71,6 @@ public class MachineGasDock extends DummyableMachineBlock implements ILookOverla
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, MiningMachines.GAS_DOCK_BE.get(), TileEntityMachineGasDock::tick);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineGasDock tower)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        for (int i = 0; i < tower.tanks.length; i++)
-            text.add(ChemUtil.tankLine(tower.tanks[i], i >= 1));
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     //? if >1.20.1 {

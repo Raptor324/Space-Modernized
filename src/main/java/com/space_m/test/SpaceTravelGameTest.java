@@ -184,6 +184,10 @@ public final class SpaceTravelGameTest {
         int r = server.getCommands().getDispatcher().getRoot().getChild("totaltime") != null ? 1 : 0;
         check(r == 1, "/totaltime registered");
         check(server.getCommands().getDispatcher().getRoot().getChild("ntmstations") != null, "/ntmstations registered");
+        var spaceCmd = server.getCommands().getDispatcher().getRoot().getChild("space");
+        check(spaceCmd != null, "/space registered");
+        check(spaceCmd.getChild("destroystar") != null, "/space destroystar registered");
+        check(spaceCmd.getChild("tp") != null, "/space tp registered");
         server.getCommands().performPrefixedCommand(source, "totaltime add 1000");
         long after = server.overworld().getGameTime();
         check(after >= before + 1000 && after <= before + 1001, "totaltime add 1000: " + before + " -> " + after);

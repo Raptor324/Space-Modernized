@@ -13,6 +13,7 @@ import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Copy
+import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.javadoc.Javadoc
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.internal.extensions.stdlib.toDefaultLowerCase
@@ -289,6 +290,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				"minecraft_version_range" to minecraftDepRange,
 			)
 
+			inputs.properties(props)
 			when {
 				isNeoForge -> {
 					filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
@@ -330,10 +332,23 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 
 	private fun Project.configureJava(stonecutter: StonecutterBuildExtension, requiredJava: JavaVersion) {
 		extensions.configure<JavaPluginExtension>("java") {
-			withSourcesJar()
-			withJavadocJar()
 			sourceCompatibility = requiredJava
 			targetCompatibility = requiredJava
+		}
+		val mainSourceSet = the<SourceSetContainer>().named("main")
+		val javadocTask = tasks.named("javadoc")
+		val sourcesJar = tasks.register<Jar>("sourcesJar") {
+			archiveClassifier.set("sources")
+			from(mainSourceSet.map { it.allSource })
+		}
+		val javadocJar = tasks.register<Jar>("javadocJar") {
+			archiveClassifier.set("javadoc")
+			from(javadocTask)
+		}
+		if (prop("withDocs").equals("true", ignoreCase = true) || envTrue("WITH_DOCS")) {
+			tasks.named("assemble") {
+				dependsOn(sourcesJar, javadocJar)
+			}
 		}
 		tasks.withType<Javadoc>().configureEach {
 			isFailOnError = false
@@ -390,6 +405,9 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 
 			val jarTask = tasks.named(targetName).map { it as Jar }
 			val srcJarTask = tasks.named(ext.sourcesJarTask.get()).map { it as Jar }
+			tasks.withType<me.modmuss50.mpp.PublishModTask>().configureEach {
+				dependsOn(jarTask, srcJarTask)
+			}
 			val currentVersion = stonecutter.current.version
 			val deps = ext.dependencies
 

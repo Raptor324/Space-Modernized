@@ -7,11 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -40,7 +38,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * (s. {@link HydroponicSoil}).
  * Original-Klasse: MachineHydroponic
  */
-public class MachineHydroponic extends DummyableMachineBlock implements ILookOverlay {
+public class MachineHydroponic extends DummyableMachineBlock {
 
     /** Original {@code bounding} (Mitte, Seiten, Seiten-Sockel). */
     private static final Map<Direction, VoxelShape> BOUNDING = MultiblockStructureHelper.boundingMasters(new double[][] {
@@ -164,19 +162,6 @@ public class MachineHydroponic extends DummyableMachineBlock implements ILookOve
         return ChemMachines.standardOpen(level, pos, player);
     }
     *///?}
-
-    /** Original {@code printHook}: Strom (rot bis 200 HE), CO2 hinein, O2 hinaus. */
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityHydroponic hydro)) return;
-
-        List<Component> text = ChemUtil.lines();
-        text.add(ChemUtil.powerLine(hydro.getEnergyStored(), hydro.getEnergyStored() <= 200));
-        text.add(ChemUtil.tankLine(hydro.tanks[0], true));
-        text.add(ChemUtil.tankLine(hydro.tanks[1], false));
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-    }
 
     /** Original {@code addInformation} -> {@code addStandardInfo} ({@code tile.hydrobay.desc}). */
     @Override

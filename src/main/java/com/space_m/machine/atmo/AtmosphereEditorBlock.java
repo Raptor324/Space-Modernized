@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.api.block.IToolable;
 import com.hbm_m.interfaces.IItemFluidIdentifier;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.space_m.blockentity.SpaceBlockEntities;
 import com.space_m.celestial.AstronomyUtil;
@@ -15,7 +14,6 @@ import com.space_m.celestial.CelestialBody;
 import com.space_m.celestial.trait.CBT_Atmosphere;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -40,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Koerper-Atmosphaere ab bzw. nimmt sie auf ({@code FT_Gaseous.release/capture}).
  * Original-Klasse: BlockAtmosphereEditor
  */
-public class AtmosphereEditorBlock extends BaseEntityBlock implements IToolable, ILookOverlay {
+public class AtmosphereEditorBlock extends BaseEntityBlock implements IToolable {
 
     public AtmosphereEditorBlock(Properties properties) {
         super(properties);
@@ -82,25 +80,6 @@ public class AtmosphereEditorBlock extends BaseEntityBlock implements IToolable,
         addInformation(list);
     }
     *///?}
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (CelestialBody.inOrbit(world)) return;
-        if (!(world.getBlockEntity(pos) instanceof AtmosphereEditorBlockEntity editor)) return;
-
-        CBT_Atmosphere atmosphere = CelestialBody.getTrait(world, CBT_Atmosphere.class);
-        double pressure = atmosphere != null ? atmosphere.getPressure(AtmoFluids.id(editor.fluid)) : 0;
-        if (pressure < 0.0001) pressure = 0;
-        pressure = Math.round(pressure * 1_000.0) / 1_000.0;
-
-        List<Component> text = new ArrayList<>();
-        text.add(Component.literal("State: " + (editor.isOn ? "RUNNING" : "OFF")));
-        text.add(Component.literal("Current gas: ").append(FluidType.forFluid(editor.fluid).getLocalizedName()).append(" - " + pressure));
-        text.add(Component.literal("Current mode: " + (editor.isEmitting ? "EMITTING" : "CAPTURING")));
-        text.add(Component.literal("Current throughput: " + Math.pow(10, editor.throughputFactor) / AstronomyUtil.MB_PER_ATM));
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-    }
 
     @Override
     public boolean onScrew(Level world, Player player, BlockPos pos, Direction side, float fX, float fY, float fZ, InteractionHand hand, ToolType tool) {

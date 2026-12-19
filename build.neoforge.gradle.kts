@@ -210,107 +210,86 @@ tasks.named<ProcessResources>("processResources") {
 			}
 		}
 
-		// Remap forge: → c: references inside JSON files.
-		// The leading quote in the pattern keeps "neoforge:add_features" untouched.
-		// glass is the only tag whose name also changed: c:glass_blocks.
-		dataDir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { file ->
-			val text = file.readText()
-			if (!text.contains("forge:")) return@forEach
-			val out = text.replace("\"#forge:", "\"#c:").replace("\"forge:", "\"c:")
-				.replace("\"c:glass\"", "\"c:glass_blocks\"").replace("\"#c:glass\"", "\"#c:glass_blocks\"")
-			if (out != text) file.writeText(out)
-		}
-
-		// Remap silk-touch conditions in loot tables: datagen (1.20.1) writes
-		// a match_tool predicate with the "enchantments" field inside ItemPredicate,
-		// while on 1.21.1 this field was removed — enchantment checks moved to
-		// ItemSubPredicates ("predicates"."minecraft:enchantments").
-		// Without remapping, the silk-touch branch of ore tables never applies.
-		val lootRoots = dataDir.listFiles()!!.mapNotNull { File(it, "loot_table").takeIf(File::isDirectory) }
-		lootRoots.forEach { root ->
-			root.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { file ->
-				val text = file.readText()
-				if (!text.contains("minecraft:match_tool")) return@forEach
-				val tree = groovy.json.JsonSlurper().parseText(text)
-				@Suppress("UNCHECKED_CAST")
-				fun fixPredicate(predicate: MutableMap<String, Any>) {
-					val ench = predicate.remove("enchantments") as? List<Any> ?: return
-					val converted = ench.map { e ->
-						val m = e as MutableMap<String, Any>
-						val out = linkedMapOf<String, Any>()
-						m["enchantment"]?.let { out["enchantments"] = it }
-						m["levels"]?.let { out["levels"] = it }
-						out
-					}
-					predicate["predicates"] = linkedMapOf("minecraft:enchantments" to converted)
-				}
-				@Suppress("UNCHECKED_CAST")
-				fun walk(node: Any?) {
-					when (node) {
-						is MutableMap<*, *> -> {
-							if (node["condition"] == "minecraft:match_tool") {
-								(node["predicate"] as? MutableMap<String, Any>)?.let { fixPredicate(it) }
-							}
-							node.values.forEach { walk(it) }
-						}
-						is MutableList<*> -> node.forEach { walk(it) }
-					}
-				}
-				walk(tree)
-				file.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(tree)))
-			}
-		}
-
-		// Normalize vanilla recipes (minecraft:*) to the 1.21.x format:
-		// "result": {"item": X} → {"id": X};  "result": "X" → {"id": X}.
-		// Custom recipes (${prop("mod.id")}:*) are left alone — RecipeHooks normalizes them.
-		val recipeRoots = dataDir.listFiles()!!.mapNotNull { File(it, "recipe").takeIf(File::isDirectory) }
+		// Single-pass JSON remapping over dataDir:
+		// 1. forge: -> c: (and c:glass -> c:glass_blocks)
+		// 2. minecraft:grass -> minecraft:short_grass
+		// 3. loot_table: silk-touch match_tool enchantment predicate -> predicates.minecraft:enchantments
+		// 4. recipe: vanilla minecraft:* result string/item -> {"id": X}
+		// 5. dimension_type: flatten monster_spawn_light_level.value
 		val slurper = groovy.json.JsonSlurper()
-		recipeRoots.forEach { root ->
-			root.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { file ->
-				val tree = slurper.parse(file) as? Map<*, *> ?: return@forEach
-				if ((tree["type"] as? String)?.startsWith("minecraft:") != true) return@forEach
-				val result = tree["result"]
-				val normalized: Any? = when (result) {
-					is String -> mapOf("id" to result)
-					is Map<*, *> ->
-						if (result.containsKey("item") && !result.containsKey("id"))
-							result.entries.associate { (k, v) -> if (k == "item") "id" to v else k to v }
-						else null
-					else -> null
+		@Suppress("UNCHECKED_CAST")
+		fun fixPredicate(predicate: MutableMap<String, Any>) {
+			val ench = predicate.remove("enchantments") as? List<Any> ?: return
+			val converted = ench.map { e ->
+				val m = e as MutableMap<String, Any>
+				val out = linkedMapOf<String, Any>()
+				m["enchantment"]?.let { out["enchantments"] = it }
+				m["levels"]?.let { out["levels"] = it }
+				out
+			}
+			predicate["predicates"] = linkedMapOf("minecraft:enchantments" to converted)
+		}
+		@Suppress("UNCHECKED_CAST")
+		fun walkLoot(node: Any?) {
+			when (node) {
+				is MutableMap<*, *> -> {
+					if (node["condition"] == "minecraft:match_tool") {
+						(node["predicate"] as? MutableMap<String, Any>)?.let { fixPredicate(it) }
+					}
+					node.values.forEach { walkLoot(it) }
 				}
-				if (normalized != null) {
-					val copy = tree.toMutableMap()
-					copy["result"] = normalized
-					file.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(copy)))
-				}
+				is MutableList<*> -> node.forEach { walkLoot(it) }
 			}
 		}
 
-		// minecraft:grass was renamed to short_grass in 1.20.3+ (datagen 1.20.1 writes the old name).
-		dataDir.walkTopDown()
-			.filter { it.isFile && it.extension == "json" }.forEach { file ->
-				val text = file.readText()
-				if (text.contains("\"minecraft:grass\"")) {
-					file.writeText(text.replace("\"minecraft:grass\"", "\"minecraft:short_grass\""))
+		dataDir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { file ->
+			val original = file.readText()
+			var text = original
+			val rel = file.relativeTo(dataDir).path.replace('\\', '/')
+
+			if (text.contains("forge:")) {
+				text = text.replace("\"#forge:", "\"#c:").replace("\"forge:", "\"c:")
+					.replace("\"c:glass\"", "\"c:glass_blocks\"").replace("\"#c:glass\"", "\"#c:glass_blocks\"")
+			}
+			if (text.contains("\"minecraft:grass\"")) {
+				text = text.replace("\"minecraft:grass\"", "\"minecraft:short_grass\"")
+			}
+
+			if (rel.contains("/loot_table/") && text.contains("minecraft:match_tool") && text.contains("\"enchantments\"")) {
+				val tree = slurper.parseText(text)
+				walkLoot(tree)
+				text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(tree))
+			} else if (rel.contains("/recipe/") && text.contains("\"minecraft:") && text.contains("\"result\"")) {
+				val tree = slurper.parseText(text) as? Map<*, *>
+				if (tree != null && (tree["type"] as? String)?.startsWith("minecraft:") == true) {
+					val result = tree["result"]
+					val normalized: Any? = when (result) {
+						is String -> mapOf("id" to result)
+						is Map<*, *> ->
+							if (result.containsKey("item") && !result.containsKey("id"))
+								result.entries.associate { (k, v) -> if (k == "item") "id" to v else k to v }
+							else null
+						else -> null
+					}
+					if (normalized != null) {
+						val copy = tree.toMutableMap()
+						copy["result"] = normalized
+						text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(copy))
+					}
+				}
+			} else if (rel.contains("/dimension_type/") && text.contains("monster_spawn_light_level") && text.contains("\"value\"")) {
+				@Suppress("UNCHECKED_CAST")
+				val tree = slurper.parseText(text) as? MutableMap<String, Any?>
+				val light = tree?.get("monster_spawn_light_level")
+				if (tree != null && light is Map<*, *> && light["value"] is Map<*, *>) {
+					val flat = linkedMapOf<String, Any?>("type" to light["type"])
+					(light["value"] as Map<*, *>).forEach { (k, v) -> flat[k.toString()] = v }
+					tree["monster_spawn_light_level"] = flat
+					text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(tree))
 				}
 			}
 
-		// R1-B (Space-Dimensionen): IntProvider (dimension_type monster_spawn_light_level) hat ab 1.20.5 kein
-		// "value" mehr. Biom-"carvers" bleibt in 1.21.1 die Map {air, liquid} (HolderSet-Liste erst ab 1.21.2).
-		dataDir.listFiles()!!.filter { it.isDirectory }.forEach { nsDir ->
-			File(nsDir, "dimension_type").takeIf(File::isDirectory)?.walkTopDown()
-				?.filter { it.isFile && it.extension == "json" }?.forEach { file ->
-					@Suppress("UNCHECKED_CAST")
-					val tree = groovy.json.JsonSlurper().parse(file) as MutableMap<String, Any?>
-					val light = tree["monster_spawn_light_level"]
-					if (light is Map<*, *> && light["value"] is Map<*, *>) {
-						val flat = linkedMapOf<String, Any?>("type" to light["type"])
-						(light["value"] as Map<*, *>).forEach { (k, v) -> flat[k.toString()] = v }
-						tree["monster_spawn_light_level"] = flat
-						file.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(tree)))
-					}
-				}
+			if (text != original) file.writeText(text)
 		}
 	}
 }

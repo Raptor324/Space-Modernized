@@ -1,5 +1,6 @@
 {
   "sources": [
+    { "type": "directory", "source": "gui/fluids", "prefix": "gui/fluids/" },
     { "type": "single", "resource": "space_m:misc/space/kerbol" },
     { "type": "single", "resource": "space_m:models/bombs/blomb_tex" },
     { "type": "single", "resource": "space_m:models/gas_dock" },

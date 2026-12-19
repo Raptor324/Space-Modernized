@@ -1,0 +1,4 @@
+{
+  "conditions": [{ "type": "forge:false" }],
+  "neoforge:conditions": [{ "type": "neoforge:false" }]
+}

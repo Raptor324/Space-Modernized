@@ -12,7 +12,6 @@ import com.space_m.celestial.CelestialBody;
 import com.space_m.celestial.trait.CBT_Atmosphere;
 import com.space_m.orbit.propulsion.PropulsionUtil;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -55,25 +54,6 @@ public class MachineRadiator extends R7MachineBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, MiscBlockEntities.RADIATOR.get(), TileEntityRadiator::tick);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityRadiator tower)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (!tower.vacuumOptimised) {
-            CBT_Atmosphere atmosphere = CelestialBody.getTrait(world, CBT_Atmosphere.class);
-            if (CelestialBody.inOrbit(world) || atmosphere == null || atmosphere.getPressure() < 0.01) {
-                text.add(PropulsionUtil.blinkWarning("atmosphere.noVacuum"));
-            }
-        }
-
-        for (int i = 0; i < tower.tanks.length; i++)
-            text.add(PropulsionUtil.tankLine(tower.tanks[i], i < 1));
-
-        print(g, text);
     }
 
     //? if >1.20.1 {

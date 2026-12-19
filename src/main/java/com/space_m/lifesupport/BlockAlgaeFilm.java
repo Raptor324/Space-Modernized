@@ -5,20 +5,11 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.hbm_m.api.fluids.FluidLocalization;
-import com.hbm_m.interfaces.ILookOverlay;
-import com.hbm_m.util.BobMathUtil;
 import com.space_m.blockentity.SpaceBlockEntities;
 
-import dev.architectury.utils.Env;
-import dev.architectury.utils.EnvExecutor;
-
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -41,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
  * Original-Klasse: RenderAlgaeFilm – statisches Blockmodell {@code models/block/algae_film.json} (forge:obj),
  * Drehung im Blockstate (Original {@code ObjUtil.renderWithIcon} 0/90/180/270 -> y 0/270/180/90).
  */
-public class BlockAlgaeFilm extends BaseEntityBlock implements ILookOverlay {
+public class BlockAlgaeFilm extends BaseEntityBlock {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
@@ -77,32 +68,6 @@ public class BlockAlgaeFilm extends BaseEntityBlock implements ILookOverlay {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, SpaceBlockEntities.ALGAE_FILM.get(), TileEntityAlgaeFilm::tick);
-    }
-
-    @Override
-    public void printHook(net.minecraft.client.gui.GuiGraphics guiGraphics, Level world, BlockPos pos) {
-
-        BlockEntity tile = world.getBlockEntity(pos);
-
-        if (!(tile instanceof TileEntityAlgaeFilm film)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (!film.canOperate) {
-            int blink = BobMathUtil.getBlink() ? 0xff0000 : 0xffff00;
-            text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.noGravity")).append(" ! ! !")
-                    .withStyle(s -> s.withColor(TextColor.fromRgb(blink))));
-        }
-
-        text.add(Component.empty().append(Component.literal("-> ").withStyle(ChatFormatting.GREEN))
-                .append(FluidLocalization.nameFromFluidId(BuiltInRegistries.FLUID.getKey(film.tanks[0].getTankType())))
-                .append(": " + film.tanks[0].getFill() + "/" + film.tanks[0].getMaxFill() + "mB"));
-        text.add(Component.empty().append(Component.literal("<- ").withStyle(ChatFormatting.RED))
-                .append(FluidLocalization.nameFromFluidId(BuiltInRegistries.FLUID.getKey(film.tanks[1].getTankType())))
-                .append(": " + film.tanks[1].getFill() + "/" + film.tanks[1].getMaxFill() + "mB"));
-
-        EnvExecutor.runInEnv(Env.CLIENT, () -> () -> com.space_m.lifesupport.client.LookOverlayText.print(
-                guiGraphics, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text));
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

@@ -5,9 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -25,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Rechtsklick (auch ueber die HBM-Phantomteile, die an den Kern weiterreichen) als {@link #onActivated}, Blick-Overlay
  * {@link #printHook} (Standard: keines) und {@code addStandardInfo}-Tooltip ({@link #standardInfo()}).
  */
-public abstract class R7MachineBlock extends DummyableMachineBlock implements ILookOverlay {
+public abstract class R7MachineBlock extends DummyableMachineBlock {
 
     protected R7MachineBlock(Properties properties) {
         super(properties);
@@ -61,14 +59,6 @@ public abstract class R7MachineBlock extends DummyableMachineBlock implements IL
     /** Original {@code onBlockActivated} (pos = Kern). Standard: nichts. */
     protected InteractionResult onActivated(Level level, BlockPos pos, BlockState state, Player player, ItemStack held, InteractionHand hand) {
         return InteractionResult.PASS;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level level, BlockPos pos) { }
-
-    /** Original {@code ILookOverlay.printGeneric(event, I18nUtil.resolveKey(getUnlocalizedName() + ".name"), 0xffff00, 0x404000, text)}. */
-    protected void print(GuiGraphics g, List<Component> text) {
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     /** true = Original {@code addInformation -> addStandardInfo}. */

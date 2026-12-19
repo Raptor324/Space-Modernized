@@ -8,7 +8,6 @@ import org.jetbrains.annotations.Nullable;
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
 import com.hbm_m.interfaces.IItemFluidIdentifier;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
@@ -16,7 +15,6 @@ import com.hbm_m.util.BobMathUtil;
 import com.space_m.blockentity.SpaceBlockEntities;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -39,7 +37,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Darstellung {@code RenderAtmosphericEmitter} (BER, Modell {@code outtake.obj}, Luefter).
  * Original-Klasse: MachineAtmosphericEmitter
  */
-public class AtmosphericEmitterBlock extends DummyableMachineBlock implements ILookOverlay {
+public class AtmosphericEmitterBlock extends DummyableMachineBlock {
 
     public AtmosphericEmitterBlock(Properties properties) {
         super(properties);
@@ -72,21 +70,6 @@ public class AtmosphericEmitterBlock extends DummyableMachineBlock implements IL
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof AtmosphericEmitterBlockEntity drain)) return;
-
-        List<Component> text = new ArrayList<>();
-        text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(drain.getEnergyStored()) + "HE")
-                .withStyle(drain.getEnergyStored() < Math.max(drain.tank.getFill() / 2, 1) * 10L ? ChatFormatting.RED : ChatFormatting.GREEN));
-        text.add(Component.literal("-> ").withStyle(ChatFormatting.GREEN)
-                .append(Component.literal("").withStyle(ChatFormatting.RESET)
-                        .append(FluidType.forFluid(drain.tank.getTankType()).getLocalizedName())
-                        .append(": " + drain.tank.getFill() + "/" + drain.tank.getMaxFill() + "mB")));
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     //? if < 1.21.1 {

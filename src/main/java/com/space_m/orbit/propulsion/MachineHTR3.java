@@ -15,7 +15,6 @@ import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.space_m.celestial.CelestialBody;
 import com.space_m.fluid.trait.FT_Rocket;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -115,29 +114,6 @@ public class MachineHTR3 extends StationThrusterBlock {
         } else {
             return InteractionResult.SUCCESS;
         }
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!CelestialBody.inOrbit(world)) return;
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineHTR3 thruster)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (!thruster.isFacingPrograde()) {
-            text.add(PropulsionUtil.blinkWarning("atmosphere.engineFacing"));
-        } else {
-            for (FluidTank tank : thruster.tanks) {
-                text.add(PropulsionUtil.tankLine(tank, true));
-            }
-
-            if (lookedAtPort(pos, world.getBlockState(pos)) != null) {
-                text.add(Component.literal("Connect to PWR from here"));
-            }
-        }
-
-        print(g, this, text);
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

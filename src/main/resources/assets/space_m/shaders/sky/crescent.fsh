@@ -28,7 +28,8 @@ void main() {
 		}
 	}
 
-	vec2 fragCoord = quantize(movingUV, vec2(0.0625, 0.0625)) - vec2(offset, 0);
+	vec2 qUV = quantize(movingUV, vec2(0.0625, 0.0625));
+	vec2 fragCoord = mix(movingUV, qUV, 0.20) - vec2(offset, 0);
 	vec2 uv = (2.25 * fragCoord - 1.1);
 	vec2 suv = (2.0 * fragCoord - 1.0);
 

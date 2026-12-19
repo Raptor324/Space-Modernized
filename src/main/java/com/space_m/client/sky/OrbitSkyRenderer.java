@@ -22,6 +22,11 @@ public class OrbitSkyRenderer extends CelestialSkyRenderer {
     private static CelestialBody lastBody;
 
     @Override
+    public void renderSkyDomeOnly(float partialTicks, ClientLevel world, Minecraft mc, CelestialSkyProvider celestialProvider, Camera camera, Runnable setupFog) {
+        // Orbit has no atmospheric sky dome.
+    }
+
+    @Override
     public void render(float partialTicks, ClientLevel world, Minecraft mc, CelestialSkyProvider celestialProvider, Camera camera, Runnable setupFog) {
         this.camera = camera;
         CelestialSkyProvider.Orbit provider = (CelestialSkyProvider.Orbit) celestialProvider;

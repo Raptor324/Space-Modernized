@@ -109,6 +109,7 @@ public final class IkeBlocks {
             .ofSupplier(() -> (Supplier<? extends Fluid>) BROMINE_REFS[1], () -> (Supplier<? extends Fluid>) BROMINE_REFS[0])
             .sourceTexture(SpaceMod.id("block/bromine_still"))
             .flowingTexture(SpaceMod.id("block/bromine_flowing"))
+            .color(0xFFFFFFFF)
             .density(3000)
             .viscosity(3000)
             .luminosity(0)

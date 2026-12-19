@@ -75,6 +75,7 @@ public final class SpaceClient {
 
         // R9-B4: LPW-2-Overlay, Drop-Pod-Teilrenderer, DuoDec-Notenpartikel
         SpaceMiscClient.init();
+        SpaceLookOverlays.init();
 
         // E11 Fork-Wackelkoepfe/-Plueschtiere (Renderer)
         com.space_m.fork.trinket.client.ForkTrinketClient.init();
@@ -92,6 +93,8 @@ public final class SpaceClient {
 
         // R3-1 Ike: Alkylbromid-Fluessigkeit durchscheinend
         com.space_m.dim.ike.IkeClient.setup();
+        // R3-2 Tekto: CCL-Fluessigkeit durchscheinend
+        com.space_m.dim.tekto.TektoClient.setup();
         // R1-C Himmel: Planetarium-Renderer
         com.space_m.client.sky.SkyRegistration.setup();
         com.space_m.dim.eve.client.EveClient.setup(); // R3-3 Entladungsgeysir-Renderer, Quecksilber

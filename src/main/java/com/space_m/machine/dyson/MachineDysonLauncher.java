@@ -14,7 +14,6 @@ import com.hbm_m.util.BobMathUtil;
 import com.space_m.machine.misc.R7MachineBlock;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -144,24 +143,6 @@ public class MachineDysonLauncher extends R7MachineBlock {
     /** Original {@code block instanceof BlockPlushie && damage == PlushieType.FATO.ordinal()} (E11: Addon-Plueschtier FAT TETO). */
     public static boolean isFatTeto(ItemStack stack) {
         return com.space_m.fork.trinket.ForkTrinkets.isFatTeto(stack);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityDysonLauncher launcher)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (launcher.swarmId > 0) {
-            text.add(Component.literal("ID: " + launcher.swarmId));
-            text.add(Component.literal("Swarm: " + launcher.swarmCount + " members"));
-            text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(launcher.power()) + "HE")
-                    .withStyle(launcher.power() < TileEntityDysonLauncher.MAX_POWER ? ChatFormatting.RED : ChatFormatting.GREEN));
-        } else {
-            text.add(Component.literal("No Satellite ID-Chip installed!"));
-        }
-
-        print(g, text);
     }
 
     @Override

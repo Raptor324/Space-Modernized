@@ -7,15 +7,12 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
-import com.hbm_m.util.BobMathUtil;
 import com.space_m.blockentity.SpaceBlockEntities;
 import com.space_m.celestial.CelestialBody;
 
 import dev.architectury.registry.menu.MenuRegistry;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,7 +36,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * warnt). Darstellung per BER ({@code RenderRocketAssembly}).
  * Original-Klasse: MachineRocketAssembly
  */
-public class MachineRocketAssemblyBlock extends DummyableMachineBlock implements ILookOverlay {
+public class MachineRocketAssemblyBlock extends DummyableMachineBlock {
 
     public MachineRocketAssemblyBlock(Properties properties) {
         super(properties);
@@ -129,17 +126,6 @@ public class MachineRocketAssemblyBlock extends DummyableMachineBlock implements
     /*public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.Item.TooltipContext ctx, List<Component> list, net.minecraft.world.item.TooltipFlag flag) {
     *///?}
         com.hbm_m.util.StandardInfo.add(list, getDescriptionId() + ".desc");
-    }
-
-    /** Original {@code printHook}: nur im Orbit eine blinkende Warnung. */
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (CelestialBody.inOrbit(world)) {
-            List<Component> text = new ArrayList<>();
-            text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.yesOrbit")).append(" ! ! !")
-                    .withStyle(s -> s.withColor(BobMathUtil.getBlink() ? 0xff0000 : 0xffff00)));
-            ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-        }
     }
 
     //? if >1.20.1 {

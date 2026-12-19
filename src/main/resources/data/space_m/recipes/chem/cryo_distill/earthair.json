@@ -2,7 +2,7 @@
   "type": "space_m:cryo_distill",
   "input": "hbm_m:air",
   "output1": {
-    "fluid": "space_m:nitrogen",
+    "fluid": "space_m:liquid_nitrogen",
     "amount": 60
   },
   "output2": {

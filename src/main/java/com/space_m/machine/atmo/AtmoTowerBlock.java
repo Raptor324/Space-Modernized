@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.inventory.fluid.tank.FluidTank;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
@@ -16,7 +15,6 @@ import com.hbm_m.util.BobMathUtil;
 import com.space_m.blockentity.SpaceBlockEntities;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -32,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Darstellung wie {@code RenderAtmoTower} (= {@code RenderDeuteriumTower}) als statisches OBJ-Blockmodell.
  * Original-Klasse: AtmoTower
  */
-public class AtmoTowerBlock extends DummyableMachineBlock implements ILookOverlay {
+public class AtmoTowerBlock extends DummyableMachineBlock {
 
     public AtmoTowerBlock(Properties properties) {
         super(properties);
@@ -59,26 +57,6 @@ public class AtmoTowerBlock extends DummyableMachineBlock implements ILookOverla
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, SpaceBlockEntities.ATMOSPHERIC_TOWER.get(), AtmoTowerBlockEntity::tick);
-    }
-
-    /** Original {@code printHook}: Energie (rot unter 1/20 Maximum), dann beide Tanks ({@code ->} Eingang, {@code <-} Ausgang). */
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof AtmoTowerBlockEntity tower)) return;
-
-        List<Component> text = new ArrayList<>();
-        text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(tower.getEnergyStored()) + "HE")
-                .withStyle(tower.getEnergyStored() < tower.getMaxEnergyStored() / 20 ? ChatFormatting.RED : ChatFormatting.GREEN));
-
-        for (int i = 0; i < tower.tanks.length; i++) {
-            FluidTank tank = tower.tanks[i];
-            text.add((i < 1 ? Component.literal("-> ").withStyle(ChatFormatting.GREEN) : Component.literal("<- ").withStyle(ChatFormatting.RED))
-                    .append(Component.literal("").withStyle(ChatFormatting.RESET)
-                            .append(FluidType.forFluid(tank.getTankType()).getLocalizedName())
-                            .append(": " + tank.getFill() + "/" + tank.getMaxFill() + "mB")));
-        }
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     //? if >1.20.1 {

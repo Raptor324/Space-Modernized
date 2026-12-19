@@ -6,7 +6,7 @@
     "amount": 45
   },
   "output2": {
-    "fluid": "space_m:nitrogen",
+    "fluid": "space_m:liquid_nitrogen",
     "amount": 25
   },
   "output3": {

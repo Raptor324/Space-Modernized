@@ -109,10 +109,10 @@ repositories {
 dependencies {
 	annotationProcessor("org.spongepowered:mixin:${libs.versions.mixin.get()}:processor")
 
-	// Architectury — compile+runtime, NOT jarJar (HBM-Modernized already bundles it)
+	// Architectury вЂ” compile+runtime, NOT jarJar (HBM-Modernized already bundles it)
 	"modImplementation"("dev.architectury:architectury-forge:${prop("deps.architectury")}")
 
-	// HBM-Modernized — required dependency.
+	// HBM-Modernized вЂ” required dependency.
 	// If hbm.local.path is set in local.properties, a local jar is used;
 	// otherwise it is pulled from Modrinth (for CI and other developers).
 	"modImplementation"(hbmDependency(stonecutter.current.project))
@@ -122,6 +122,13 @@ dependencies {
 	// Dev-Laufzeit (nur runClient/runServer, nicht im Jar): JEI + WorldEdit zum Testen
 	"modRuntimeOnly"("curse.maven:jei-238222:7270446")
 	"modRuntimeOnly"("maven.modrinth:worldedit:Wrlqaul6") // WorldEdit 7.2.15 Forge 1.20.1
+	val headless = gradle.startParameter.taskNames.any {
+		it.substringAfterLast(':') in setOf("runGameTestServer", "runServer", "runData")
+	}
+	if (!headless && !project.hasProperty("noClientMods")) {
+		"modRuntimeOnly"("curse.maven:embeddium-908741:5681725")
+		"modRuntimeOnly"("curse.maven:oculus-581495:6020952")
+	}
 }
 
 sourceSets {

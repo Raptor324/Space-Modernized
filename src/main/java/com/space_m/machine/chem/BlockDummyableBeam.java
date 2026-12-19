@@ -2,9 +2,6 @@ package com.space_m.machine.chem;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.hbm_m.interfaces.ILookOverlay;
-
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -30,7 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * die Eigenschaft {@code lit} (technisch noetig: HBMs Phantomzellen koennen nicht leuchten).
  * Original-Klasse: BlockDummyableBeam
  */
-public class BlockDummyableBeam extends Block implements ILookOverlay {
+public class BlockDummyableBeam extends Block {
 
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
 
@@ -109,14 +106,6 @@ public class BlockDummyableBeam extends Block implements ILookOverlay {
         return ChemMachines.standardOpen(level, core, player);
     }
     *///?}
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        BlockPos core = findCore(world, pos);
-        if (core != null && world.getBlockState(core).getBlock() instanceof ILookOverlay overlay) {
-            overlay.printHook(g, world, core);
-        }
-    }
 
     /** Wie die Phantomzellen: Gegenstand = Maschine. */
     //? if < 1.21.1 {

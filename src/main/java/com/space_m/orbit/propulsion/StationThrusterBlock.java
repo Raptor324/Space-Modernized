@@ -5,13 +5,11 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 
 import dev.architectury.utils.Env;
 import dev.architectury.utils.EnvExecutor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * optional {@code getDirModified(dir) = dir.getRotation(DOWN)} und die Frage des Overlays "schaut der Spieler auf eine
  * Anschlusszelle ({@code TileEntityProxyCombo})?".
  */
-public abstract class StationThrusterBlock extends DummyableMachineBlock implements ILookOverlay {
+public abstract class StationThrusterBlock extends DummyableMachineBlock {
 
     protected StationThrusterBlock(Properties properties) {
         super(properties);
@@ -51,7 +49,7 @@ public abstract class StationThrusterBlock extends DummyableMachineBlock impleme
 
     /** Original im {@code printHook}: {@code world.getTileEntity(x, y, z) instanceof TileEntityProxyCombo}; liefert die Zelle oder null. */
     @Nullable
-    protected BlockPos lookedAtPort(BlockPos core, BlockState state) {
+    public BlockPos lookedAtPort(BlockPos core, BlockState state) {
         BlockPos[] lookedHolder = new BlockPos[1];
         EnvExecutor.runInEnv(Env.CLIENT, () -> () -> lookedHolder[0] = com.space_m.orbit.propulsion.client.PropulsionClientEffects.lookedAtBlock());
         BlockPos looked = lookedHolder[0];
@@ -63,9 +61,5 @@ public abstract class StationThrusterBlock extends DummyableMachineBlock impleme
             if (p.equals(looked)) return p;
         }
         return null;
-    }
-
-    protected static void print(net.minecraft.client.gui.GuiGraphics g, net.minecraft.world.level.block.Block block, List<Component> text) {
-        ILookOverlay.printGeneric(g, Component.translatable(block.getDescriptionId()), 0xffff00, 0x404000, text);
     }
 }

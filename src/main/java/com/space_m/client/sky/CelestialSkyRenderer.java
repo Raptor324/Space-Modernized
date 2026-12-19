@@ -3,6 +3,9 @@ package com.space_m.client.sky;
 import java.util.List;
 import java.util.Random;
 
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
 import com.hbm_m.extprop.HbmLivingProps;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.space_m.SpaceMod;
@@ -70,8 +73,42 @@ public class CelestialSkyRenderer {
 
     private static float currentFov = 70;
 
+    /** Scratch vector and reusable vertex buffer for batching distant planet point quads. */
+    private final Vector3f batchTmp = new Vector3f();
+    private float[] pointBatch = new float[64 * 4 * 9];
+    private int pointBatchVerts = 0;
+
     /** Kamera der laufenden Zeichnung (Original {@code mc.renderViewEntity}, {@code RenderManager.playerView*}). */
     protected Camera camera;
+
+    /**
+     * Minimal underground fallback: draws only the static sky dome with current sky/fog color,
+     * skipping stars, sun, celestial bodies, shaders, and dynamic tessellation.
+     */
+    public void renderSkyDomeOnly(float partialTicks, ClientLevel world, Minecraft mc, CelestialSkyProvider celestialProvider, Camera camera, Runnable setupFog) {
+        if (SkyIrisComposite.isCapturing()) return;
+        Vec3 pos = camera.getPosition();
+        Vec3 skyColor = celestialProvider.getSkyColor(world, pos, partialTicks);
+        float skyR = (float) skyColor.x;
+        float skyG = (float) skyColor.y;
+        float skyB = (float) skyColor.z;
+        if (pos.y > 300) {
+            double curvature = Mth.clamp((800.0F - (float) pos.y) / 500.0F, 0.0F, 1.0F);
+            skyR *= curvature;
+            skyG *= curvature;
+            skyB *= curvature;
+        }
+        SkyGL.disableTexture();
+        SkyGL.depthMask(false);
+        SkyGL.color(skyR, skyG, skyB);
+        setupFog.run();
+        RenderSystem.setShaderFogStart(0.0F);
+        RenderSystem.setShaderFogEnd(Math.min(12.0F, mc.options.getEffectiveRenderDistance()) * 16.0F);
+        SkyDomes.drawSky();
+        setupFog.run();
+        SkyGL.enableTexture();
+        SkyGL.depthMask(true);
+    }
 
     /**
      * Original {@code render(partialTicks, world, mc)}. {@code setupFog}: Vanilla-Himmelsnebel ({@code FOG_SKY}) setzen.
@@ -128,11 +165,13 @@ public class CelestialSkyRenderer {
 
         // Set maximum sky fog distance to 12 chunks, works nicely with Celeritas/Distant Horizons
         // and makes for a more consistent sky in vanilla too
-        setupFog.run();
-        RenderSystem.setShaderFogStart(0.0F);
-        RenderSystem.setShaderFogEnd(Math.min(12.0F, mc.options.getEffectiveRenderDistance()) * 16.0F);
-        SkyDomes.drawSky();
-        setupFog.run();
+        if (!SkyIrisComposite.isCapturing()) {
+            setupFog.run();
+            RenderSystem.setShaderFogStart(0.0F);
+            RenderSystem.setShaderFogEnd(Math.min(12.0F, mc.options.getEffectiveRenderDistance()) * 16.0F);
+            SkyDomes.drawSky();
+            setupFog.run();
+        }
 
         SkyGL.enableTexture();
 
@@ -324,59 +363,61 @@ public class CelestialSkyRenderer {
 
         double heightAboveHorizon = pos.y - celestialProvider.getHorizon(world);
 
-        if (heightAboveHorizon < 0.0D) {
+        if (!SkyIrisComposite.isCapturing()) {
+            if (heightAboveHorizon < 0.0D) {
+                SkyGL.push();
+                {
+
+                    SkyGL.translate(0.0F, 12.0F, 0.0F);
+                    SkyDomes.drawSky2();
+
+                }
+                SkyGL.pop();
+
+                float f8 = 1.0F;
+                float f9 = -((float) (heightAboveHorizon + 65.0D));
+                float opposite = -f8;
+
+                SkyTess.startDrawingQuads();
+                SkyTess.setColorRGBA_I(0, 255);
+                SkyTess.addVertex(-f8, f9, f8);
+                SkyTess.addVertex(f8, f9, f8);
+                SkyTess.addVertex(f8, opposite, f8);
+                SkyTess.addVertex(-f8, opposite, f8);
+                SkyTess.addVertex(-f8, opposite, -f8);
+                SkyTess.addVertex(f8, opposite, -f8);
+                SkyTess.addVertex(f8, f9, -f8);
+                SkyTess.addVertex(-f8, f9, -f8);
+                SkyTess.addVertex(f8, opposite, -f8);
+                SkyTess.addVertex(f8, opposite, f8);
+                SkyTess.addVertex(f8, f9, f8);
+                SkyTess.addVertex(f8, f9, -f8);
+                SkyTess.addVertex(-f8, f9, -f8);
+                SkyTess.addVertex(-f8, f9, f8);
+                SkyTess.addVertex(-f8, opposite, f8);
+                SkyTess.addVertex(-f8, opposite, -f8);
+                SkyTess.addVertex(-f8, opposite, -f8);
+                SkyTess.addVertex(-f8, opposite, f8);
+                SkyTess.addVertex(f8, opposite, f8);
+                SkyTess.addVertex(f8, opposite, -f8);
+                SkyTess.draw();
+            }
+
+            if (celestialProvider.isSkyColored()) {
+                SkyGL.color(skyR * 0.2F + 0.04F, skyG * 0.2F + 0.04F, skyB * 0.6F + 0.1F);
+            } else {
+                SkyGL.color(skyR, skyG, skyB);
+            }
+
             SkyGL.push();
             {
 
-                SkyGL.translate(0.0F, 12.0F, 0.0F);
+                SkyGL.translate(0.0F, -((float) (heightAboveHorizon - 16.0D)), 0.0F);
                 SkyDomes.drawSky2();
 
             }
             SkyGL.pop();
-
-            float f8 = 1.0F;
-            float f9 = -((float) (heightAboveHorizon + 65.0D));
-            float opposite = -f8;
-
-            SkyTess.startDrawingQuads();
-            SkyTess.setColorRGBA_I(0, 255);
-            SkyTess.addVertex(-f8, f9, f8);
-            SkyTess.addVertex(f8, f9, f8);
-            SkyTess.addVertex(f8, opposite, f8);
-            SkyTess.addVertex(-f8, opposite, f8);
-            SkyTess.addVertex(-f8, opposite, -f8);
-            SkyTess.addVertex(f8, opposite, -f8);
-            SkyTess.addVertex(f8, f9, -f8);
-            SkyTess.addVertex(-f8, f9, -f8);
-            SkyTess.addVertex(f8, opposite, -f8);
-            SkyTess.addVertex(f8, opposite, f8);
-            SkyTess.addVertex(f8, f9, f8);
-            SkyTess.addVertex(f8, f9, -f8);
-            SkyTess.addVertex(-f8, f9, -f8);
-            SkyTess.addVertex(-f8, f9, f8);
-            SkyTess.addVertex(-f8, opposite, f8);
-            SkyTess.addVertex(-f8, opposite, -f8);
-            SkyTess.addVertex(-f8, opposite, -f8);
-            SkyTess.addVertex(-f8, opposite, f8);
-            SkyTess.addVertex(f8, opposite, f8);
-            SkyTess.addVertex(f8, opposite, -f8);
-            SkyTess.draw();
         }
-
-        if (celestialProvider.isSkyColored()) {
-            SkyGL.color(skyR * 0.2F + 0.04F, skyG * 0.2F + 0.04F, skyB * 0.6F + 0.1F);
-        } else {
-            SkyGL.color(skyR, skyG, skyB);
-        }
-
-        SkyGL.push();
-        {
-
-            SkyGL.translate(0.0F, -((float) (heightAboveHorizon - 16.0D)), 0.0F);
-            SkyDomes.drawSky2();
-
-        }
-        SkyGL.pop();
 
         double sc = 1 / (pos.y / 1000);
         double uvOffset = (pos.x / 1024) % 1;
@@ -390,7 +431,7 @@ public class CelestialSkyRenderer {
 
             float sunBrightness = celestialProvider.getSunBrightness(world, partialTicks);
 
-            float alpha = ((float) pos.y - 200.0F) / 300.0F;
+            float alpha = Mth.clamp(((float) pos.y - 200.0F) / 300.0F, 0.0F, 1.0F);
             if (alpha > 0.0F) {
                 SkyGL.color(sunBrightness, sunBrightness, sunBrightness, alpha);
                 SkyGL.bind(body.texture);
@@ -422,33 +463,35 @@ public class CelestialSkyRenderer {
             float[] anaglyphColor = sunsetColor;
             float sunsetDirection = Mth.sin(world.getSunAngle(partialTicks)) < 0.0F ? 180.0F : 0.0F;
 
-            SkyGL.disableTexture();
+            if (!SkyIrisComposite.isCapturing()) {
+                SkyGL.disableTexture();
 
-            SkyGL.push();
-            {
+                SkyGL.push();
+                {
 
-                SkyGL.rotate(90.0F, 1.0F, 0.0F, 0.0F);
-                SkyGL.rotate(sunsetDirection, 0.0F, 0.0F, 1.0F);
-                SkyGL.rotate(90.0F, 0.0F, 0.0F, 1.0F);
+                    SkyGL.rotate(90.0F, 1.0F, 0.0F, 0.0F);
+                    SkyGL.rotate(sunsetDirection, 0.0F, 0.0F, 1.0F);
+                    SkyGL.rotate(90.0F, 0.0F, 0.0F, 1.0F);
 
-                SkyTess.startDrawing(SkyTess.TRIANGLE_FAN);
-                SkyTess.setColorRGBA_F(anaglyphColor[0], anaglyphColor[1], anaglyphColor[2], sunsetColor[3]);
-                SkyTess.addVertex(0.0, 100.0, 0.0);
-                SkyTess.setColorRGBA_F(sunsetColor[0], sunsetColor[1], sunsetColor[2], 0.0F);
-                byte segments = 16;
+                    SkyTess.startDrawing(SkyTess.TRIANGLE_FAN);
+                    SkyTess.setColorRGBA_F(anaglyphColor[0], anaglyphColor[1], anaglyphColor[2], sunsetColor[3]);
+                    SkyTess.addVertex(0.0, 100.0, 0.0);
+                    SkyTess.setColorRGBA_F(sunsetColor[0], sunsetColor[1], sunsetColor[2], 0.0F);
+                    byte segments = 16;
 
-                for (int j = 0; j <= segments; ++j) {
-                    float angle = (float) j * 3.1415927F * 2.0F / (float) segments;
-                    float sinAngle = Mth.sin(angle);
-                    float cosAngle = Mth.cos(angle);
-                    SkyTess.addVertex(sinAngle * 120.0F, cosAngle * 120.0F, -cosAngle * 40.0F * sunsetColor[3]);
+                    for (int j = 0; j <= segments; ++j) {
+                        float angle = (float) j * 3.1415927F * 2.0F / (float) segments;
+                        float sinAngle = Mth.sin(angle);
+                        float cosAngle = Mth.cos(angle);
+                        SkyTess.addVertex(sinAngle * 120.0F, cosAngle * 120.0F, -cosAngle * 40.0F * sunsetColor[3]);
+                    }
+
+                    SkyTess.draw();
+
                 }
-
-                SkyTess.draw();
-
+                SkyGL.pop();
+                SkyGL.enableTexture();
             }
-            SkyGL.pop();
-            SkyGL.enableTexture();
 
             // charged dust
             if (pressure < 0.05F && surfaceTexture != null) {
@@ -547,26 +590,32 @@ public class CelestialSkyRenderer {
 
                     SkyGL.rotate(90.0F, 1.0F, 0.0F, 0.0F);
                     SkyGL.rotate(-90.0F, 0.0F, 0.0F, 1.0F);
-                    renderSkyboxSide(4);
+                    SkyTess.startDrawingQuads();
+                    appendSkyboxSide(4);
 
                     SkyGL.push();
                     SkyGL.rotate(90.0F, 1.0F, 0.0F, 0.0F);
-                    renderSkyboxSide(1);
+                    appendSkyboxSide(1);
                     SkyGL.pop();
 
                     SkyGL.push();
                     SkyGL.rotate(-90.0F, 1.0F, 0.0F, 0.0F);
-                    renderSkyboxSide(0);
+                    appendSkyboxSide(0);
                     SkyGL.pop();
 
                     SkyGL.rotate(90.0F, 0.0F, 0.0F, 1.0F);
-                    renderSkyboxSide(5);
+                    appendSkyboxSide(5);
 
                     SkyGL.rotate(90.0F, 0.0F, 0.0F, 1.0F);
-                    renderSkyboxSide(2);
+                    appendSkyboxSide(2);
 
                     SkyGL.rotate(90.0F, 0.0F, 0.0F, 1.0F);
-                    renderSkyboxSide(3);
+                    appendSkyboxSide(3);
+
+                    SkyGL.push();
+                    SkyGL.pose().identity();
+                    SkyTess.draw();
+                    SkyGL.pop();
 
                 }
                 SkyGL.pop();
@@ -798,6 +847,7 @@ public class CelestialSkyRenderer {
 
         double transitionMinSize = 0.01D;
         double transitionMaxSize = 0.5D;
+        pointBatchVerts = 0;
 
         for (AstroMetric metric : metrics) {
 
@@ -1052,19 +1102,22 @@ public class CelestialSkyRenderer {
                         }
 
 
-                        SkyGL.disableTexture();
+                        float tintAlpha = 1.0F - blendAmount * visibility;
+                        if (tintAlpha > 0.001F) {
+                            SkyGL.disableTexture();
 
-                        // Draw another layer on top to blend with the atmosphere
-                        SkyGL.color(planetTint.x - blendDarken, planetTint.y - blendDarken, planetTint.z - blendDarken, (1 - blendAmount * visibility));
+                            // Draw another layer on top to blend with the atmosphere
+                            SkyGL.color(planetTint.x - blendDarken, planetTint.y - blendDarken, planetTint.z - blendDarken, tintAlpha);
 
-                        SkyTess.startDrawingQuads();
-                        SkyTess.addVertexWithUV(-size, 100.0D, -size, 0.0D, 0.0D);
-                        SkyTess.addVertexWithUV(size, 100.0D, -size, 1.0D, 0.0D);
-                        SkyTess.addVertexWithUV(size, 100.0D, size, 1.0D, 1.0D);
-                        SkyTess.addVertexWithUV(-size, 100.0D, size, 0.0D, 1.0D);
-                        SkyTess.draw();
+                            SkyTess.startDrawingQuads();
+                            SkyTess.addVertexWithUV(-size, 100.0D, -size, 0.0D, 0.0D);
+                            SkyTess.addVertexWithUV(size, 100.0D, -size, 1.0D, 0.0D);
+                            SkyTess.addVertexWithUV(size, 100.0D, size, 1.0D, 1.0D);
+                            SkyTess.addVertexWithUV(-size, 100.0D, size, 0.0D, 1.0D);
+                            SkyTess.draw();
 
-                        SkyGL.enableTexture();
+                            SkyGL.enableTexture();
+                        }
                     }
 
 
@@ -1102,19 +1155,18 @@ public class CelestialSkyRenderer {
                 if (renderPoint) {
                     float alpha = Mth.clamp((float) size * 100.0F, 0.0F, 1.0F);
                     alpha *= 1 - SkyMath.remap01_clamp((float) size, (float) transitionMinSize, (float) transitionMaxSize);
-                    SkyGL.color(metric.body.color[0], metric.body.color[1], metric.body.color[2], alpha * visibility);
-                    SkyGL.bind(planetTexture);
-
-                    SkyTess.startDrawingQuads();
-                    SkyTess.addVertexWithUV(-1.0D, 100.0D, -1.0D, 0.0D, 0.0D);
-                    SkyTess.addVertexWithUV(1.0D, 100.0D, -1.0D, 1.0D, 0.0D);
-                    SkyTess.addVertexWithUV(1.0D, 100.0D, 1.0D, 1.0D, 1.0D);
-                    SkyTess.addVertexWithUV(-1.0D, 100.0D, 1.0D, 0.0D, 1.0D);
-                    SkyTess.draw();
+                    float finalAlpha = alpha * visibility;
+                    if (finalAlpha > 0.001F) {
+                        appendPointQuad(metric.body.color[0], metric.body.color[1], metric.body.color[2], finalAlpha);
+                    }
                 }
 
             }
             SkyGL.pop();
+        }
+
+        if (pointBatchVerts > 0) {
+            flushPointQuads();
         }
     }
 
@@ -1397,15 +1449,63 @@ public class CelestialSkyRenderer {
     }
 
     // is just drawing a big cube with UVs prepared to draw a gradient
-    private void renderSkyboxSide(int side) {
+    private void appendSkyboxSide(int side) {
         double u = side % 3 / 3.0D;
         double v = side / 3 / 2.0D;
+        Matrix4f pose = SkyGL.pose();
+        addTransformedVertex(pose, -100.0F, -100.0F, -100.0F, u, v);
+        addTransformedVertex(pose, -100.0F, -100.0F, 100.0F, u, v + 0.5D);
+        addTransformedVertex(pose, 100.0F, -100.0F, 100.0F, u + 0.3333333333333333D, v + 0.5D);
+        addTransformedVertex(pose, 100.0F, -100.0F, -100.0F, u + 0.3333333333333333D, v);
+    }
+
+    private void addTransformedVertex(Matrix4f pose, float x, float y, float z, double u, double v) {
+        pose.transformPosition(x, y, z, batchTmp);
+        SkyTess.addVertexWithUV(batchTmp.x, batchTmp.y, batchTmp.z, u, v);
+    }
+
+    private void appendPointQuad(float r, float g, float b, float a) {
+        int need = (pointBatchVerts + 4) * 9;
+        if (need > pointBatch.length) {
+            pointBatch = java.util.Arrays.copyOf(pointBatch, Math.max(need, pointBatch.length * 2));
+        }
+        Matrix4f pose = SkyGL.pose();
+        putPointVertex(pose, -1.0F, 100.0F, -1.0F, 0.0F, 0.0F, r, g, b, a);
+        putPointVertex(pose, 1.0F, 100.0F, -1.0F, 1.0F, 0.0F, r, g, b, a);
+        putPointVertex(pose, 1.0F, 100.0F, 1.0F, 1.0F, 1.0F, r, g, b, a);
+        putPointVertex(pose, -1.0F, 100.0F, 1.0F, 0.0F, 1.0F, r, g, b, a);
+    }
+
+    private void putPointVertex(Matrix4f pose, float x, float y, float z, float u, float v, float r, float g, float b, float a) {
+        pose.transformPosition(x, y, z, batchTmp);
+        int o = pointBatchVerts * 9;
+        pointBatch[o] = batchTmp.x;
+        pointBatch[o + 1] = batchTmp.y;
+        pointBatch[o + 2] = batchTmp.z;
+        pointBatch[o + 3] = u;
+        pointBatch[o + 4] = v;
+        pointBatch[o + 5] = r;
+        pointBatch[o + 6] = g;
+        pointBatch[o + 7] = b;
+        pointBatch[o + 8] = a;
+        pointBatchVerts++;
+    }
+
+    private void flushPointQuads() {
+        SkyGL.enableBlend();
+        SkyGL.blendFunc(SkyGL.GL_SRC_ALPHA, SkyGL.GL_ONE, SkyGL.GL_ONE, SkyGL.GL_ZERO);
+        SkyGL.bind(planetTexture);
+        SkyGL.push();
+        SkyGL.pose().identity();
         SkyTess.startDrawingQuads();
-        SkyTess.addVertexWithUV(-100.0D, -100.0D, -100.0D, u, v);
-        SkyTess.addVertexWithUV(-100.0D, -100.0D, 100.0D, u, v + 0.5D);
-        SkyTess.addVertexWithUV(100.0D, -100.0D, 100.0D, u + 0.3333333333333333D, v + 0.5D);
-        SkyTess.addVertexWithUV(100.0D, -100.0D, -100.0D, u + 0.3333333333333333D, v);
+        for (int i = 0; i < pointBatchVerts; i++) {
+            int o = i * 9;
+            SkyTess.setColorRGBA_F(pointBatch[o + 5], pointBatch[o + 6], pointBatch[o + 7], pointBatch[o + 8]);
+            SkyTess.addVertexWithUV(pointBatch[o], pointBatch[o + 1], pointBatch[o + 2], pointBatch[o + 3], pointBatch[o + 4]);
+        }
         SkyTess.draw();
+        SkyGL.pop();
+        pointBatchVerts = 0;
     }
 
     protected void renderSpecialEffects(float partialTicks, ClientLevel world, Minecraft mc) {

@@ -93,6 +93,8 @@ public final class SpaceFluidsGameTest {
         check(tf != null && "DUNA".equals(tf.getTarget()), "Ammoniak: Terraformer Ziel DUNA");
         check(FluidType.hasTrait(SpaceFluids.AMMONIA.fluid(), FluidTraitSimple.FT_Gaseous.class), "Ammoniak gasfoermig");
 
+        check(ModFluids.getEntry("nitrogen") == ModFluids.NITROGEN && SpaceFluids.NITROGEN.fluid() != ModFluids.NITROGEN.getSource(),
+                "Liquid Space nitrogen must not replace HBM nitrogen gas");
         FluidType n2 = FluidType.forFluid(SpaceFluids.NITROGEN.fluid());
         check(n2.getTemperature() == -90 && n2.hasTrait(FluidTraitSimple.FT_Gaseous_ART.class), "Stickstoff -90 °C, EVAP");
         check(n2.symbol == FluidHazardSymbol.CROYGENIC && n2.poison == 1, "Stickstoff Raute 1/0/0 kryogen");

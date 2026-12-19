@@ -592,7 +592,7 @@ public final class SpaceLang {
         e("fluid.space_m.minsol", "hbmfluid.minsol", "Mineral Slurry", "Минеральный шлам");
         e("fluid.space_m.neon", "hbmfluid.neon", "Neon Gas", "Неон");
         e("fluid.space_m.ngas", "hbmfluid.ngas", "Neidon Air", "Сжатый газ (Нейдон)");
-        e("fluid.space_m.nitrogen", "hbmfluid.nitrogen", "Liquid Nitrogen", "Жидкий азот");
+        e("fluid.space_m.liquid_nitrogen", "hbmfluid.nitrogen", "Liquid Nitrogen", "Жидкий азот");
         e("fluid.space_m.nmass", "hbmfluid.nmass", "N-MASS(II) Driver Fuel", "N-Масс(II) Варп топливо");
         e("fluid.space_m.nmasstetranol", "hbmfluid.nmasstetranol", "N-MASS(III) Tetrahexaethanol", "N-Масс(III) Тетрагексаэтанол");
         e("fluid.space_m.polythylene", "hbmfluid.polythylene", "Polyethylene", "Полиэтилен");

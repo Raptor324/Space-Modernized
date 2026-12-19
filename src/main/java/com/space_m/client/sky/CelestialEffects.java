@@ -81,13 +81,23 @@ public class CelestialEffects extends DimensionSpecialEffects {
         if (!SkyDispatch.active(level)) return false;
         setupFog.run();
         if (isFoggy || SkyDispatch.skyBlocked(camera)) return true;
+        boolean externalShader = com.hbm_m.client.render.shader.ShaderCompatibilityDetector.isExternalShaderActive()
+                && com.space_m.config.SpaceConfig.get().enableSkyIrisComposite;
+        boolean underground = SkyDispatch.isUndergroundNoSkyLight(level, camera);
+        if (underground && externalShader) return true;
         SkyDispatch.pushIdentityModelView();
+        if (externalShader) SkyIrisComposite.beginCapture();
         try {
             SkyGL.begin(view);
-            sky.render(partialTick, level, Minecraft.getInstance(), provider, camera, setupFog);
+            if (underground) {
+                sky.renderSkyDomeOnly(partialTick, level, Minecraft.getInstance(), provider, camera, setupFog);
+            } else {
+                sky.render(partialTick, level, Minecraft.getInstance(), provider, camera, setupFog);
+            }
         } catch (RuntimeException e) {
             SkyDispatch.logOnce("sky", e);
         } finally {
+            if (externalShader) SkyIrisComposite.endCapture();
             SkyGL.reset();
             ShaderBindResync.invalidateBlendModeCache();
             ShaderBindResync.forceHonestBlendState();

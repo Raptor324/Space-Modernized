@@ -106,10 +106,18 @@ public final class StructureLocateGameTest {
         NBTStructure hall = load("dresbmk/hall/breeder.nbt");
         BlockPos origin = helper.absolutePos(BlockPos.ZERO).offset(0, 120, 0);
         ServerLevel level = helper.getLevel();
+        // The rotated hall extends beyond the test template's ticking chunks.
+        var forced = new java.util.ArrayList<net.minecraft.world.level.ChunkPos>();
+        BlockPos end = origin.offset(hall.getSizeZ(), hall.getSizeY(), hall.getSizeX());
+        for (int x = origin.getX() >> 4; x <= end.getX() >> 4; x++) {
+            for (int z = origin.getZ() >> 4; z <= end.getZ() >> 4; z++) {
+                if (level.setChunkForced(x, z, true)) forced.add(new net.minecraft.world.level.ChunkPos(x, z));
+            }
+        }
         hall.build(level, origin.getX(), origin.getY(), origin.getZ(), 1, false, true);
         helper.runAfterDelay(100, () -> {
             int parts = 0, linked = 0;
-            for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(hall.getSizeZ(), hall.getSizeY(), hall.getSizeX()))) {
+            for (BlockPos p : BlockPos.betweenClosed(origin, end)) {
                 BlockEntity be = level.getBlockEntity(p);
                 if (be instanceof IMultiblockPart part) {
                     parts++;
@@ -117,8 +125,9 @@ public final class StructureLocateGameTest {
                 }
             }
             com.mojang.logging.LogUtils.getLogger().info("[space_m] breeder hall (rotated): {} parts, {} linked", parts, linked);
-            for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(hall.getSizeZ(), hall.getSizeY(), hall.getSizeX())))
+            for (BlockPos p : BlockPos.betweenClosed(origin, end))
                 if (!level.getBlockState(p).isAir()) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+            for (var chunk : forced) level.setChunkForced(chunk.x, chunk.z, false);
             check(parts > 100, "breeder hall: only " + parts + " machine parts");
             check(linked == parts, "breeder hall: " + (parts - linked) + " of " + parts + " parts not linked to a controller");
             helper.succeed();

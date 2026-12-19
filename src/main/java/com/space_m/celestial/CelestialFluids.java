@@ -43,7 +43,7 @@ public final class CelestialFluids {
     public static final ResourceLocation EVEAIR = space("eveair");
     public static final ResourceLocation DUNAAIR = space("dunaair");
     public static final ResourceLocation TEKTOAIR = space("tektoair");
-    public static final ResourceLocation NITROGEN = space("nitrogen");
+    public static final ResourceLocation NITROGEN = space("liquid_nitrogen");
     public static final ResourceLocation MILK = space("milk");
     public static final ResourceLocation BROMINE = space("bromine");
     public static final ResourceLocation CCL = space("ccl");

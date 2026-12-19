@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.inventory.fluid.ModFluids;
 import com.hbm_m.inventory.fluid.tank.FluidTank;
@@ -20,7 +19,6 @@ import com.space_m.celestial.CelestialBody;
 
 import dev.architectury.registry.menu.MenuRegistry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,7 +41,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Blick-Overlay: benoetigte Treibstoffe; im Orbit blinkend "UNUSABLE IN ORBIT".
  * Original-Klasse: LaunchPadRocket
  */
-public class LaunchPadRocket extends DummyableMachineBlock implements ILookOverlay {
+public class LaunchPadRocket extends DummyableMachineBlock {
 
     public LaunchPadRocket(Properties properties) {
         super(properties);
@@ -114,43 +112,6 @@ public class LaunchPadRocket extends DummyableMachineBlock implements ILookOverl
             MenuRegistry.openExtendedMenu((ServerPlayer) player, pad, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (CelestialBody.inOrbit(world)) {
-            List<Component> text = new ArrayList<>();
-            text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.yesOrbit")).append(" ! ! !")
-                    .withStyle(s -> s.withColor(BobMathUtil.getBlink() ? 0xff0000 : 0xffff00)));
-            ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-            return;
-        }
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityLaunchPadRocket pad)) return;
-
-        if (pad.rocket == null) return;
-
-        // y - pos[1] > 2: kein Overlay auf dem Versorgungsturm (Turmbloecke haben hier kein Overlay)
-
-        List<Component> text = new ArrayList<>();
-        text.add(Component.literal("Required fuels:"));
-
-        for (FluidTank tank : pad.tanks) {
-            if (tank.getTankType() == ModFluids.NONE.getSource()) continue;
-            text.add(Component.literal("-> ").withStyle(ChatFormatting.GREEN)
-                    .append(FluidType.forFluid(tank.getTankType()).getLocalizedName().copy().withStyle(ChatFormatting.RESET))
-                    .append(Component.literal(": " + tank.getFill() + "/" + tank.getMaxFill() + "mB").withStyle(ChatFormatting.RESET)));
-        }
-
-        if (pad.solidFuel.max > 0) {
-            text.add(Component.literal("-> ").withStyle(ChatFormatting.GREEN)
-                    .append(Component.translatable(ModItems.ROCKET_FUEL.get().getDescriptionId()).withStyle(ChatFormatting.RESET))
-                    .append(Component.literal(": " + pad.solidFuel.level + "/" + pad.solidFuel.max + "kg").withStyle(ChatFormatting.RESET)));
-        }
-
-        if (text.size() <= 1) return;
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

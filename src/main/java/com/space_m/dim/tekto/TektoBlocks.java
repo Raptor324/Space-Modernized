@@ -169,6 +169,7 @@ public final class TektoBlocks {
     public static final SimpleArchitecturyFluidAttributes CCL_ATTRIBUTES = SimpleArchitecturyFluidAttributes
             .ofSupplier(() -> TektoBlocks.CCL_FLOWING, () -> TektoBlocks.CCL_FLUID)
             .sourceTexture(SpaceMod.id("block/ccl")).flowingTexture(SpaceMod.id("block/ccl_flowing"))
+            .color(0xFFFFFFFF)
             .density(1840).viscosity(1000).temperature(273)
             .dropOff(1).slopeFindDistance(4).tickDelay(5).explosionResistance(500F).convertToSource(false)
             .blockSupplier(() -> TektoBlocks.CCL_BLOCK).bucketItemSupplier(() -> TektoBlocks.BUCKET_CCL)

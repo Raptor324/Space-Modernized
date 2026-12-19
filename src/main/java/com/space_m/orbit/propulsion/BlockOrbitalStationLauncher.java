@@ -1,19 +1,13 @@
 package com.space_m.orbit.propulsion;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.hbm_m.interfaces.ILookOverlay;
-import com.hbm_m.inventory.fluid.tank.FluidTank;
-import com.hbm_m.item.ModItems;
 import com.space_m.celestial.CelestialBody;
 import com.space_m.orbit.BlockOrbitalStation;
 
 import dev.architectury.registry.menu.MenuRegistry;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -89,51 +83,6 @@ public class BlockOrbitalStationLauncher extends BlockOrbitalStation {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
         MenuRegistry.openExtendedMenu((ServerPlayer) player, station, buf -> buf.writeBlockPos(pos));
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        Component title = Component.translatable(getDescriptionId());
-
-        if (!CelestialBody.inOrbit(world)) {
-            List<Component> text = new ArrayList<>();
-            text.add(PropulsionUtil.blinkWarning("atmosphere.noOrbit"));
-            ILookOverlay.printGeneric(g, title, 0xffff00, 0x404000, text);
-            return;
-        }
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityOrbitalStationLauncher pad)) return;
-
-        List<Component> text = new ArrayList<>();
-        if (pad.hasDocked) {
-            if (!pad.hasRider) {
-                text.add(Component.translatable("station.enterRocket"));
-            } else {
-                text.add(Component.translatable("station.occupiedRocket").withStyle(ChatFormatting.YELLOW));
-            }
-
-            ILookOverlay.printGeneric(g, title, 0xffff00, 0x404000, text);
-            return;
-        }
-
-        if (pad.rocket == null || !pad.rocket.validate()) return;
-
-        text.add(Component.literal("Required fuels:"));
-
-        for (FluidTank tank : pad.tanks) {
-            if (tank.getTankType() == com.hbm_m.inventory.fluid.ModFluids.NONE.getSource()) continue;
-            text.add(PropulsionUtil.tankLine(tank, true));
-        }
-
-        if (pad.solidFuel.max > 0) {
-            text.add(Component.literal("-> ").withStyle(ChatFormatting.GREEN)
-                    .append(Component.translatable(ModItems.ROCKET_FUEL.get().getDescriptionId()).withStyle(ChatFormatting.RESET))
-                    .append(Component.literal(": " + pad.solidFuel.level + "/" + pad.solidFuel.max + "kg").withStyle(ChatFormatting.RESET)));
-        }
-
-        if (text.size() <= 1) return;
-
-        ILookOverlay.printGeneric(g, title, 0xffff00, 0x404000, text);
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

@@ -8,18 +8,12 @@ import java.util.function.Supplier;
 import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.interfaces.IMultiblockController;
 import com.hbm_m.multiblock.MultiblockSideTuples;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.hbm_m.multiblock.PartRole;
-import com.hbm_m.util.BobMathUtil;
 import com.space_m.blockentity.SpaceBlockEntities;
 
-import dev.architectury.utils.Env;
-import dev.architectury.utils.EnvExecutor;
-
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -46,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Als Dummyable dichtet er keinen Raum ab (Original {@code AtmosphereBlob.isBlockSealed}: "Machines can't seal").
  * Original-Klasse: BlockAirScrubber
  */
-public class BlockAirScrubber extends BaseEntityBlock implements IMultiblockController, ILookOverlay {
+public class BlockAirScrubber extends BaseEntityBlock implements IMultiblockController {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private final MultiblockStructureHelper structureHelper;
@@ -151,25 +145,6 @@ public class BlockAirScrubber extends BaseEntityBlock implements IMultiblockCont
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, SpaceBlockEntities.AIR_SCRUBBER.get(), TileEntityAirScrubber::tick);
-    }
-
-    @Override
-    public void printHook(net.minecraft.client.gui.GuiGraphics guiGraphics, Level world, BlockPos pos) {
-        BlockEntity tile = world.getBlockEntity(pos);
-        if (!(tile instanceof TileEntityAirScrubber scrubber)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(scrubber.getPower()) + "HE")
-                .withStyle(scrubber.getPower() <= 200 ? ChatFormatting.RED : ChatFormatting.GREEN));
-        text.add(Component.empty()
-                .append(Component.literal("<- ").withStyle(ChatFormatting.RED))
-                .append(com.hbm_m.api.fluids.FluidLocalization.nameFromFluidId(
-                        net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(scrubber.tank.getTankType())))
-                .append(": " + scrubber.tank.getFill() + "/" + scrubber.tank.getMaxFill() + "mB"));
-
-        EnvExecutor.runInEnv(Env.CLIENT, () -> () -> com.space_m.lifesupport.client.LookOverlayText.print(
-                guiGraphics, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text));
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

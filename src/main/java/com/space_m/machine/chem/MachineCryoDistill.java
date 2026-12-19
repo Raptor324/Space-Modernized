@@ -6,14 +6,12 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 
 import dev.architectury.registry.menu.MenuRegistry;
 import dev.architectury.utils.Env;
 import dev.architectury.utils.EnvExecutor;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -37,7 +35,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * (dir -1/-2, rot -2, y-2). Overlay nur beim Blick auf einen Anschluss ({@code hitCheck}).
  * Original-Klasse: MachineCryoDistill
  */
-public class MachineCryoDistill extends DummyableMachineBlock implements ILookOverlay {
+public class MachineCryoDistill extends DummyableMachineBlock {
 
     public MachineCryoDistill(Properties properties) {
         super(properties);
@@ -99,36 +97,6 @@ public class MachineCryoDistill extends DummyableMachineBlock implements ILookOv
         return ChemMachines.standardOpen(level, pos, player);
     }
     *///?}
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineCryoDistill distill)) return;
-        BlockPos[] hitHolder = new BlockPos[1];
-        EnvExecutor.runInEnv(Env.CLIENT, () -> () -> hitHolder[0] = com.space_m.machine.chem.client.ChemClientUtil.lookedAtBlock());
-        BlockPos hit = hitHolder[0];
-        if (hit == null) return;
-
-        Direction dir = ChemUtil.dir(distill.getBlockState());
-        List<Component> text = ChemUtil.lines();
-
-        if (hitCheck(dir, pos, -1, -2, -2, hit)) {
-            text.add(ChemUtil.arrowLine(ChemUtil.fluidName(distill.tanks[0].getTankType()), true));
-        }
-        if (hitCheck(dir, pos, -2, -2, -2, hit)) {
-            text.add(ChemUtil.arrowLine(Component.literal("Power"), true));
-        }
-
-        if (hitCheck(dir, pos, 3, -2, -2, hit)
-                || hitCheck(dir, pos, 3, -1, -2, hit)
-                || hitCheck(dir, pos, 3, 1, -2, hit)
-                || hitCheck(dir, pos, 3, 2, -2, hit)) {
-            for (int i = 1; i < 5; i++) text.add(ChemUtil.arrowLine(ChemUtil.fluidName(distill.tanks[i].getTankType()), false));
-        }
-
-        if (!text.isEmpty()) {
-            ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-        }
-    }
 
     /** Original {@code hitCheck(dir, core, exDir, exRot, exY, hit)}. */
     protected boolean hitCheck(Direction dir, BlockPos core, int exDir, int exRot, int exY, BlockPos hit) {

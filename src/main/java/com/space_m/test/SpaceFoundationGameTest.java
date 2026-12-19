@@ -54,7 +54,8 @@ public final class SpaceFoundationGameTest {
                 check(keys.add(f.getAnnotation(ConfigEntry.class).key()), "duplicate config key " + f.getName());
             }
         }
-        check(n == 62, "62 config entries (61 Original + combatPodDespawnSeconds), found " + n);
+        check(c.enableForkEarthBalance && c.overrideOverworldSky && c.enableSkyIrisComposite, "Space compatibility defaults");
+        check(n == 65, "65 config entries (61 original + 4 Space-Modernized), found " + n);
         helper.succeed();
     }
 

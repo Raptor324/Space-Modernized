@@ -252,6 +252,20 @@ public class SpaceConfig {
             comment = "Spawns a bedrock cadmium deposit every nTH chunk")
     public int bedrockCadmiumSpawn = 400;
 
+    // ════════════════════════ Modpack / Shader Compat (Space-Modernized) ════════════════════════
+
+    @ConfigEntry(category = GENERAL, key = "1.96_enableForkEarthBalance", origin = "Space-Modernized",
+            comment = "Apply NTM Space fork changes to Earth/base-HBM balance (1B Watz yield, blast furnace coke, gunmetal zinc, etc.).")
+    public boolean enableForkEarthBalance = true;
+
+    @ConfigEntry(category = CLIENT, key = "client_overrideOverworldSky", origin = "Space-Modernized", client = true,
+            comment = "Replace minecraft:overworld DimensionSpecialEffects with Kerbin celestial sky. Disable if modpack/shaderpack sky is preferred.")
+    public boolean overrideOverworldSky = true;
+
+    @ConfigEntry(category = CLIENT, key = "client_enableSkyIrisComposite", origin = "Space-Modernized", client = true,
+            comment = "Use offscreen FBO composite (SkyIrisComposite) when an external Iris/Oculus shaderpack is active.")
+    public boolean enableSkyIrisComposite = true;
+
     // ════════════════════════ Singleton + Laden/Speichern ════════════════════════
 
     private static volatile SpaceConfig INSTANCE = new SpaceConfig();

@@ -7,24 +7,16 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.api.fluids.FluidLocalization;
 import com.hbm_m.interfaces.IItemFluidIdentifier;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.inventory.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import com.hbm_m.inventory.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
-import com.hbm_m.util.BobMathUtil;
 import com.space_m.atmosphere.IBlockSealable;
 import com.space_m.blockentity.SpaceBlockEntities;
-import com.space_m.celestial.trait.CBT_Atmosphere;
-import com.space_m.celestial.trait.CBT_Atmosphere.FluidEntry;
-
-import dev.architectury.utils.Env;
-import dev.architectury.utils.EnvExecutor;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * ({@code FT_Gaseous}/{@code FT_Gaseous_ART}). Blick-Overlay: Tank, Warnungen, Raumatmosphaere, Recycling.
  * Original-Klasse: BlockAirPump
  */
-public class BlockAirPump extends BaseEntityBlock implements ILookOverlay, IBlockSealable {
+public class BlockAirPump extends BaseEntityBlock implements IBlockSealable {
 
     public BlockAirPump(Properties properties) {
         super(properties);
@@ -67,56 +59,6 @@ public class BlockAirPump extends BaseEntityBlock implements ILookOverlay, IBloc
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, SpaceBlockEntities.AIR_VENT.get(), TileEntityAirPump::tick);
-    }
-
-    @Override
-    public void printHook(net.minecraft.client.gui.GuiGraphics guiGraphics, Level world, BlockPos pos) {
-
-        BlockEntity tile = world.getBlockEntity(pos);
-
-        if (!(tile instanceof TileEntityAirPump pump)) return;
-
-        CBT_Atmosphere atmosphere = pump.currentAtmosphere;
-
-        List<Component> text = new ArrayList<>();
-
-        text.add(FluidLocalization.nameFromFluidId(BuiltInRegistries.FLUID.getKey(pump.tank.getTankType())).copy()
-                .append(": " + pump.tank.getFill() + "/" + pump.tank.getMaxFill() + "mB"));
-
-        int blink = BobMathUtil.getBlink() ? 0xff0000 : 0xffff00;
-        if (pump.tank.getFill() <= 10) {
-            text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.noTank")).append(" ! ! !")
-                    .withStyle(s -> s.withColor(TextColor.fromRgb(blink))));
-        } else if (!pump.hasSeal()) {
-            text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.noSeal")).append(" ! ! !")
-                    .withStyle(s -> s.withColor(TextColor.fromRgb(blink))));
-        }
-
-        text.add(Component.translatable("atmosphere.name").append(": "));
-
-        boolean hasPressure = false;
-
-        if (atmosphere != null) {
-            for (FluidEntry entry : atmosphere.fluids) {
-                if (entry.pressure > 0.01) {
-                    double pressure = BobMathUtil.roundDecimal(entry.pressure, 3);
-                    text.add(Component.literal(" - ").append(FluidLocalization.nameFromFluidId(entry.fluid))
-                            .append(" - " + pressure + "atm").withStyle(ChatFormatting.AQUA));
-                    hasPressure = true;
-                }
-            }
-        }
-
-        if (!hasPressure) {
-            text.add(Component.literal(" - ").append(Component.translatable("atmosphere.vacuum")).withStyle(ChatFormatting.AQUA));
-        }
-
-        if (pump.isRecycling()) {
-            text.add(Component.translatable("atmosphere.recycling").withStyle(ChatFormatting.GREEN));
-        }
-
-        EnvExecutor.runInEnv(Env.CLIENT, () -> () -> com.space_m.lifesupport.client.LookOverlayText.print(
-                guiGraphics, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text));
     }
 
     //? if < 1.21.1 {

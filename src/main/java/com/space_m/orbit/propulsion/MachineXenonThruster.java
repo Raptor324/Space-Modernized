@@ -11,7 +11,6 @@ import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.space_m.celestial.CelestialBody;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -61,26 +60,6 @@ public class MachineXenonThruster extends StationThrusterBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, PropulsionBlockEntities.XENON_THRUSTER.get(), TileEntityXenonThruster::tick);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!CelestialBody.inOrbit(world)) return;
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityXenonThruster thruster)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (!thruster.isFacingPrograde()) {
-            text.add(PropulsionUtil.blinkWarning("atmosphere.engineFacing"));
-        } else {
-            text.add(PropulsionUtil.powerLine(thruster.getEnergyStored()));
-            for (FluidTank tank : thruster.tanks) {
-                text.add(PropulsionUtil.tankLine(tank, true));
-            }
-        }
-
-        print(g, this, text);
     }
 
     //? if >1.20.1 {

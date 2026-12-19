@@ -18,7 +18,6 @@ import com.space_m.machine.atmo.AtmoFluids;
 import com.space_m.machine.misc.R7MachineBlock;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -62,24 +61,6 @@ public class MachineDysonConverterAnatmogenesis extends R7MachineBlock implement
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, DysonBlockEntities.CONVERTER_ANATMOGENESIS.get(), TileEntityDysonConverterAnatmogenesis::tick);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityDysonConverterAnatmogenesis converter)) return;
-
-        CBT_Atmosphere atmosphere = CelestialBody.getTrait(world, CBT_Atmosphere.class);
-        double pressure = atmosphere != null ? atmosphere.getPressure(AtmoFluids.id(converter.fluid)) : 0;
-        if (pressure < 0.0001) pressure = 0;
-        pressure = Math.round(pressure * 1_000.0) / 1_000.0;
-
-        List<Component> text = new ArrayList<>();
-
-        text.add(Component.literal("Current rate: " + ((double) converter.gasProduced * 20 * 60 * 60 / AstronomyUtil.MB_PER_ATM) + "atm per hour"));
-        text.add(Component.literal("Current gas: " + FluidLocalization.nameFromFluidId(AtmoFluids.id(converter.fluid)).getString() + " - " + pressure));
-        text.add(Component.literal("Current mode: " + (converter.isEmitting ? "EMITTING" : "CAPTURING")));
-
-        print(g, text);
     }
 
     @Override

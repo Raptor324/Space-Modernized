@@ -8,7 +8,7 @@
     },
     {
       "amount": 1000,
-      "fluid": "space_m:nitrogen"
+      "fluid": "space_m:liquid_nitrogen"
     }
   ],
   "fluid_outputs": [],
@@ -36,7 +36,7 @@
           },
           {
             "amount": 1000,
-            "fluid": "space_m:nitrogen"
+            "fluid": "space_m:liquid_nitrogen"
           }
         ],
         "fluid_outputs": [],

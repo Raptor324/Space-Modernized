@@ -180,7 +180,7 @@ public final class SpaceFluids {
     // pure elements, cryogenic gasses
     public static final Def FLUORINE = gas("fluorine", 0xC5C539, "chlorine")
             .nfpa(4, 4, 4, FluidHazardSymbol.OXIDIZER).traits(GASEOUS, new FT_Corrosive(40), new FT_Poison(true, 1), new FT_Flammable(10_000));
-    public static final Def NITROGEN = liquid("nitrogen", 0xB3C6D2, "mercury")
+    public static final Def NITROGEN = liquid("liquid_nitrogen", 0xB3C6D2, "mercury")
             .nfpa(1, 0, 0, FluidHazardSymbol.CROYGENIC).temp(-90).traits(LIQUID, EVAP);
     // oils, fuels
     public static final Def NMASSTETRANOL = liquid("nmasstetranol", 0xF1DB0F, "ethanol")
@@ -290,12 +290,16 @@ public final class SpaceFluids {
         return Collections.unmodifiableList(DEFS);
     }
 
-    /** Mod-Konstruktor: Register anmelden (Eintraege stehen schon durch die Klasseninitialisierung), Traits laden. */
+    /** Mod-Konstruktor: Traits laden; {@link #registerDeferred()} folgt nach {@code SpaceWorldgen.init()}. */
     public static void init() {
-        FLUIDS.register();
         registerTraits();
         // Traits/Gefahrenraute/Behaelter: garantiert nach HBMs Fluid-Vorbelegung (W-R4A-2)
         HbmFluidApi.afterHbmFluidDefaults(SpaceFluidsSetup::run);
+    }
+
+    /** Muss nach allen Mod-Klassen aufgerufen werden, die Welt-Fluide in {@link #FLUIDS} eintragen (Eve/Ike). */
+    public static void registerDeferred() {
+        FLUIDS.register();
     }
 
     /**

@@ -59,7 +59,8 @@ public final class OwWishesGameTest {
         var rad = MixerRecipes.getOutput(sl, ModFluids.RADIOSOLVENT.getSource());
         check(rad != null && rad.length == 2 && rad[1].output == 5000, "Radiosolvent + Geysir-Fassung");
         var vinyl = MixerRecipes.getOutput(sl, SpaceFluids.VINYL.fluid());
-        check(vinyl != null && vinyl.length == 3 && vinyl[2].input2 != null, "Vinyl 3 Fassungen in Originalreihenfolge");
+        check(vinyl != null && vinyl.length == 3 && vinyl[0].output == 1000 && vinyl[1].output == 500
+                && vinyl[2].output == 500 && vinyl[2].input2 != null, "Vinyl 3 Fassungen in Originalreihenfolge");
         check(MixerRecipes.getRecipes() != MixerRecipes.getRecipes(sl.getRecipeManager()), "Datapack-Ebene aktiv");
         check(MixerRecipes.getOutput(null, SpaceFluids.SMILK.fluid()) == null, "ohne RecipeManager nur Code-Tabelle");
         helper.succeed();

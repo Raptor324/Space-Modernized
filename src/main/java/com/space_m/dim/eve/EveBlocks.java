@@ -77,6 +77,7 @@ public final class EveBlocks {
             .ofSupplier(() -> (Supplier<? extends Fluid>) MERCURY_REFS[1], () -> (Supplier<? extends Fluid>) MERCURY_REFS[0])
             .sourceTexture(com.space_m.SpaceMod.id("block/mercury_still"))
             .flowingTexture(com.space_m.SpaceMod.id("block/mercury_flowing"))
+            .color(0xFFFFFFFF)
             .density(1840)
             .viscosity(1000)
             .luminosity(0)

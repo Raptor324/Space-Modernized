@@ -21,6 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -77,6 +78,17 @@ public final class SkyDispatch {
         if (fogtype == FogType.POWDER_SNOW || fogtype == FogType.LAVA) return true;
         Entity entity = camera.getEntity();
         return entity instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS));
+    }
+
+    /**
+     * True when the camera (and its entity, to avoid third-person wall clipping false positives)
+     * is completely sealed from sky light (caves, underground bunkers).
+     */
+    public static boolean isUndergroundNoSkyLight(ClientLevel level, Camera camera) {
+        if (!level.dimensionType().hasSkyLight()) return false;
+        if (level.getBrightness(LightLayer.SKY, camera.getBlockPosition()) > 0) return false;
+        Entity entity = camera.getEntity();
+        return entity == null || level.getBrightness(LightLayer.SKY, entity.blockPosition()) == 0;
     }
 
     // ── Lichtkarte ──

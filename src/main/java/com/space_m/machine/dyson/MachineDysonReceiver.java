@@ -13,7 +13,6 @@ import com.hbm_m.sound.ModSounds;
 import com.hbm_m.util.BobMathUtil;
 import com.space_m.machine.misc.R7MachineBlock;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -91,29 +90,6 @@ public class MachineDysonReceiver extends R7MachineBlock {
         }
 
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityDysonReceiver receiver)) return;
-
-        long energyOutput = 0;
-        if (receiver.isReceiving && receiver.swarmConsumers > 0) {
-            energyOutput = TileEntityDysonReceiver.getEnergyOutput(receiver.swarmCount) / receiver.swarmConsumers * 20;
-        }
-
-        List<Component> text = new ArrayList<>();
-
-        if (receiver.swarmId > 0) {
-            text.add(Component.literal("ID: " + receiver.swarmId));
-            text.add(Component.literal("Swarm: " + receiver.swarmCount + " members"));
-            text.add(Component.literal("Consumers: " + receiver.swarmConsumers + " consumers"));
-            text.add(Component.literal("Power: " + BobMathUtil.getShortNumber(energyOutput) + "HE/s"));
-        } else {
-            text.add(Component.literal("No Satellite ID-Chip installed!"));
-        }
-
-        print(g, text);
     }
 
     @Override

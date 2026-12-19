@@ -5,7 +5,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.space_m.celestial.CelestialBody;
@@ -13,9 +12,6 @@ import com.space_m.rocket.ItemCustomRocket;
 import com.space_m.rocket.RocketStruct;
 import com.space_m.rocket.SpaceRocketItems;
 
-import dev.architectury.utils.Env;
-import dev.architectury.utils.EnvExecutor;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -46,7 +42,7 @@ import net.minecraft.world.phys.Vec3;
  * leiten Explosionen an den Kern weiter). Startport (R6-B) erbt von dieser Klasse wie im Original.
  * Original-Klasse: BlockOrbitalStation
  */
-public class BlockOrbitalStation extends DummyableMachineBlock implements ILookOverlay {
+public class BlockOrbitalStation extends DummyableMachineBlock {
 
     public BlockOrbitalStation(Properties properties) {
         super(properties);
@@ -189,14 +185,6 @@ public class BlockOrbitalStation extends DummyableMachineBlock implements ILookO
         }
 
         return InteractionResult.SUCCESS;
-    }
-
-    // ── Blick-Overlay ──────────────────────────────────────────────────────────────────────────
-
-    /** Blick-Overlay (Original {@code printHook}), Client-Teil in {@code StationOverlay}. */
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        EnvExecutor.runInEnv(Env.CLIENT, () -> () -> com.space_m.orbit.client.StationOverlay.print(this, g, world, pos));
     }
 
     //? if >1.20.1 {

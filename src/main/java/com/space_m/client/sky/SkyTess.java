@@ -99,7 +99,8 @@ public final class SkyTess {
             default -> VertexFormat.Mode.QUADS;
         };
         SkyShader raw = SkyGL.activeShader;
-        if (raw == null && SkyGL.texture2D && SkyGL.boundTexture != null
+        boolean capturingSkyFbo = SkyIrisComposite.isCapturing();
+        if (!capturingSkyFbo && raw == null && SkyGL.texture2D && SkyGL.boundTexture != null
                 && SkyGL.blendEnabled && SkyGL.blendDstRgb == SkyGL.GL_ONE
                 && ShaderCompatibilityDetector.isExternalShaderActive()
                 && PackAdditiveQueue.engaged()) {
@@ -125,6 +126,21 @@ public final class SkyTess {
             count = 0;
             return;
         }
+        SkyShader coreFallback = null;
+        if (capturingSkyFbo && raw == null) {
+            coreFallback = SkyGL.texture2D ? SkyShaders.POS_TEX_COLOR : SkyShaders.POS_COLOR;
+            if (coreFallback.use()) {
+                if (SkyGL.texture2D) coreFallback.setUniform1i("Sampler0", 0);
+                raw = coreFallback;
+            }
+        }
+        if (capturingSkyFbo && SkyGL.blendEnabled) {
+            if (SkyGL.blendDstRgb == SkyGL.GL_ONE) {
+                org.lwjgl.opengl.GL14.glBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO, GL11.GL_ONE);
+            } else if (SkyGL.blendDstRgb == SkyGL.GL_ONE_MINUS_SRC_ALPHA) {
+                org.lwjgl.opengl.GL14.glBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            }
+        }
         Matrix4f m = raw != null ? new Matrix4f() : SkyGL.pose();
         if (raw != null) raw.applyMatrices();
         else RenderSystem.setShader(SkyGL.texture2D ? GameRenderer::getPositionTexColorShader : GameRenderer::getPositionColorShader);
@@ -134,32 +150,36 @@ public final class SkyTess {
         boolean withUv = raw != null || SkyGL.texture2D;
         VertexFormat fmt = withUv ? DefaultVertexFormat.POSITION_TEX_COLOR : DefaultVertexFormat.POSITION_COLOR;
         Vector4f p = new Vector4f();
-        //? if < 1.21.1 {
-        BufferBuilder bb = Tesselator.getInstance().getBuilder();
-        bb.begin(vm, fmt);
-        for (int i = 0; i < count; i++) {
-            int o = i * 9;
-            m.transform(p.set(data[o], data[o + 1], data[o + 2], 1F));
-            if (withUv) bb.vertex(p.x, p.y, p.z).uv(data[o + 3], data[o + 4]).color(data[o + 5], data[o + 6], data[o + 7], data[o + 8]).endVertex();
-            else bb.vertex(p.x, p.y, p.z).color(data[o + 5], data[o + 6], data[o + 7], data[o + 8]).endVertex();
+        try {
+            //? if < 1.21.1 {
+            BufferBuilder bb = Tesselator.getInstance().getBuilder();
+            bb.begin(vm, fmt);
+            for (int i = 0; i < count; i++) {
+                int o = i * 9;
+                m.transform(p.set(data[o], data[o + 1], data[o + 2], 1F));
+                if (withUv) bb.vertex(p.x, p.y, p.z).uv(data[o + 3], data[o + 4]).color(data[o + 5], data[o + 6], data[o + 7], data[o + 8]).endVertex();
+                else bb.vertex(p.x, p.y, p.z).color(data[o + 5], data[o + 6], data[o + 7], data[o + 8]).endVertex();
+            }
+            BufferBuilder.RenderedBuffer rb = bb.end();
+            if (raw != null) BufferUploader.draw(rb);
+            else BufferUploader.drawWithShader(rb);
+            //?} else {
+            /*BufferBuilder bb = Tesselator.getInstance().begin(vm, fmt);
+            for (int i = 0; i < count; i++) {
+                int o = i * 9;
+                m.transform(p.set(data[o], data[o + 1], data[o + 2], 1F));
+                if (withUv) bb.addVertex(p.x, p.y, p.z).setUv(data[o + 3], data[o + 4]).setColor(data[o + 5], data[o + 6], data[o + 7], data[o + 8]);
+                else bb.addVertex(p.x, p.y, p.z).setColor(data[o + 5], data[o + 6], data[o + 7], data[o + 8]);
+            }
+            com.mojang.blaze3d.vertex.MeshData md = bb.build();
+            if (md != null) {
+                if (raw != null) BufferUploader.draw(md);
+                else BufferUploader.drawWithShader(md);
+            }
+            *///?}
+        } finally {
+            if (coreFallback != null) coreFallback.stop();
         }
-        BufferBuilder.RenderedBuffer rb = bb.end();
-        if (raw != null) BufferUploader.draw(rb);
-        else BufferUploader.drawWithShader(rb);
-        //?} else {
-        /*BufferBuilder bb = Tesselator.getInstance().begin(vm, fmt);
-        for (int i = 0; i < count; i++) {
-            int o = i * 9;
-            m.transform(p.set(data[o], data[o + 1], data[o + 2], 1F));
-            if (withUv) bb.addVertex(p.x, p.y, p.z).setUv(data[o + 3], data[o + 4]).setColor(data[o + 5], data[o + 6], data[o + 7], data[o + 8]);
-            else bb.addVertex(p.x, p.y, p.z).setColor(data[o + 5], data[o + 6], data[o + 7], data[o + 8]);
-        }
-        com.mojang.blaze3d.vertex.MeshData md = bb.build();
-        if (md != null) {
-            if (raw != null) BufferUploader.draw(md);
-            else BufferUploader.drawWithShader(md);
-        }
-        *///?}
         count = 0;
     }
 

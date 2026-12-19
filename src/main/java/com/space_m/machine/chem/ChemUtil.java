@@ -11,6 +11,7 @@ import com.hbm_m.inventory.fluid.ModFluids;
 import com.hbm_m.inventory.fluid.tank.FluidTank;
 import com.hbm_m.util.BobMathUtil;
 import com.space_m.SpaceMod;
+import com.space_m.fluid.SpaceFluids;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -82,6 +83,8 @@ public final class ChemUtil {
     public static Fluid fluid(String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT);
         if (n.equals("earthair")) n = "air";
+        // Original Space NITROGEN is cryogenic. HBM owns the gaseous nitrogen ID.
+        if (n.equals("nitrogen")) return SpaceFluids.NITROGEN.fluid();
         Fluid f = lookup(ResourceLocation.fromNamespaceAndPath("hbm_m", n));
         if (f == null) f = lookup(SpaceMod.id(n));
         return f == null ? none() : f;

@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 import com.hbm_m.sound.HbmSoundsNT;
@@ -22,7 +21,6 @@ import dev.architectury.registry.menu.MenuRegistry;
 import dev.architectury.utils.Env;
 import dev.architectury.utils.EnvExecutor;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,7 +46,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * (Zuendung, Reise, Abschalten, Prozent) / Laufwerk-Hinweise.
  * Original-Klasse: BlockOrbitalStationComputer
  */
-public class BlockOrbitalStationComputer extends DummyableMachineBlock implements ILookOverlay {
+public class BlockOrbitalStationComputer extends DummyableMachineBlock {
 
     public BlockOrbitalStationComputer(Properties properties) {
         super(properties);
@@ -132,63 +130,6 @@ public class BlockOrbitalStationComputer extends DummyableMachineBlock implement
         }
 
         return InteractionResult.CONSUME;
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!CelestialBody.inOrbit(world)) {
-            List<Component> text = new ArrayList<>();
-            text.add(PropulsionUtil.blinkWarning("atmosphere.noOrbit"));
-            ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-            return;
-        }
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityOrbitalStationComputer computer)) return;
-
-        OrbitalStation station = OrbitalStation.clientStation();
-        double progress = station.getUnscaledProgress(0);
-        List<Component> text = new ArrayList<>();
-
-        if (!station.hasEngines) {
-            text.add(Component.literal("No engines available").withStyle(ChatFormatting.RED));
-        } else if (station.errorsAt.size() > 0) {
-            for (BlockPos errorAt : station.errorsAt) {
-                BlockEntity error = world.getBlockEntity(errorAt);
-                if (!(error instanceof IPropulsion engine)) continue;
-
-                List<Component> errors = new ArrayList<>();
-                engine.addErrors(errors);
-
-                if (!errors.isEmpty()) {
-                    text.add(Component.translatable(error.getBlockState().getBlock().getDescriptionId()).withStyle(ChatFormatting.RED));
-                    text.addAll(errors);
-                }
-            }
-        } else if (progress > 0) {
-            if (station.state == StationState.LEAVING) {
-                text.add(Component.translatable("station.engage").append(": ").withStyle(ChatFormatting.AQUA)
-                        .append(Component.translatable("body." + station.target.name).withStyle(ChatFormatting.RESET)));
-            } else if (station.state == StationState.ARRIVING) {
-                text.add(Component.translatable("station.disengage").withStyle(ChatFormatting.AQUA));
-            } else {
-                text.add(Component.translatable("station.travelling").append(": ").withStyle(ChatFormatting.AQUA)
-                        .append(Component.translatable("body." + station.target.name).withStyle(ChatFormatting.RESET)));
-            }
-            text.add(Component.translatable("station.progress").append(": ").withStyle(ChatFormatting.AQUA)
-                    .append(Component.literal(Math.round(progress * 100) + "%").withStyle(ChatFormatting.RESET)));
-        } else if (computer.hasDrive) {
-            boolean[] hasHandItem = new boolean[1];
-            EnvExecutor.runInEnv(Env.CLIENT, () -> () -> hasHandItem[0] = com.space_m.orbit.propulsion.client.PropulsionClientEffects.hasMainHandItem());
-            if (hasHandItem[0]) {
-                text.add(Component.translatable("station.removeDrive"));
-            } else {
-                text.add(Component.translatable("station.interactDrive"));
-            }
-        } else {
-            text.add(Component.translatable("station.insertDrive"));
-        }
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     //? if >1.20.1 {

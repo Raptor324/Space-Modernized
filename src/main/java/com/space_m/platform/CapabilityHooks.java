@@ -31,6 +31,61 @@ public final class CapabilityHooks {
         if (be == null) return null;
         return com.hbm_m.platform.HbmCaps.get(be, com.hbm_m.platform.HbmCap.ITEM_HANDLER, side).orElse(null);
     }
+
+    @SuppressWarnings("unchecked")
+    public static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        for (var supplier : com.space_m.blockentity.SpaceBlockEntities.BLOCK_ENTITIES) {
+            if (!supplier.isPresent()) continue;
+            var type = (net.minecraft.world.level.block.entity.BlockEntityType<BlockEntity>) supplier.get();
+
+            event.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, type,
+                (be, side) -> {
+                    if (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm) {
+                        return (net.neoforged.neoforge.items.IItemHandler) hbm.getItemHandler(side);
+                    }
+                    if (be instanceof com.space_m.machine.misc.TileEntityFurnaceSpace furnace) {
+                        return side != null
+                            ? new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(furnace, side)
+                            : new net.neoforged.neoforge.items.wrapper.InvWrapper(furnace);
+                    }
+                    return null;
+                }
+            );
+
+            event.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, type,
+                (be, side) -> (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm)
+                    ? (net.neoforged.neoforge.fluids.capability.IFluidHandler) hbm.getFluidHandler(side)
+                    : null
+            );
+
+            event.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, type,
+                (be, side) -> {
+                    if (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm && !hbm.joinsEnergyNetwork()) return null;
+                    return (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm)
+                        ? (net.neoforged.neoforge.energy.IEnergyStorage) hbm.getEnergyStorage(side)
+                        : null;
+                }
+            );
+
+            event.registerBlockEntity(
+                com.hbm_m.capability.ModCapabilities.HBM_ENERGY_PROVIDER, type,
+                (be, side) -> (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm && !hbm.joinsEnergyNetwork())
+                    ? null : (be instanceof com.hbm_m.interfaces.IEnergyProvider p) ? p : null
+            );
+            event.registerBlockEntity(
+                com.hbm_m.capability.ModCapabilities.HBM_ENERGY_RECEIVER, type,
+                (be, side) -> (be instanceof com.hbm_m.blockentity.BaseHbmBlockEntity hbm && !hbm.joinsEnergyNetwork())
+                    ? null : (be instanceof com.hbm_m.interfaces.IEnergyReceiver r) ? r : null
+            );
+            event.registerBlockEntity(
+                com.hbm_m.capability.ModCapabilities.HBM_ENERGY_CONNECTOR, type,
+                (be, side) -> (be instanceof com.hbm_m.interfaces.IEnergyConnector c && c.canConnectEnergy(side)) ? c : null
+            );
+        }
+    }
     *///?}
 
     public static boolean hasItemHandler(@Nullable BlockEntity be, @Nullable Direction side) {

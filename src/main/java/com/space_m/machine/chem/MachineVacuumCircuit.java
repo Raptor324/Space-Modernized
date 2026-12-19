@@ -6,11 +6,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.hbm_m.block.ModBlocks;
 import com.hbm_m.block.machines.DummyableMachineBlock;
-import com.hbm_m.interfaces.ILookOverlay;
 import com.hbm_m.multiblock.DummyableStructureBuilder;
 import com.hbm_m.multiblock.MultiblockStructureHelper;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -31,7 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Kein Tooltip (Original ohne {@code ITooltipProvider}; der Lang-Schluessel {@code .desc} existiert, wird aber nie gezeigt).
  * Original-Klasse: MachineVacuumCircuit
  */
-public class MachineVacuumCircuit extends DummyableMachineBlock implements ILookOverlay {
+public class MachineVacuumCircuit extends DummyableMachineBlock {
 
     public MachineVacuumCircuit(Properties properties) {
         super(properties);
@@ -72,17 +70,6 @@ public class MachineVacuumCircuit extends DummyableMachineBlock implements ILook
         return ChemMachines.standardOpen(level, pos, player);
     }
     *///?}
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineVacuumCircuit machine)) return;
-
-        List<Component> text = ChemUtil.lines();
-        if (!machine.canOperate) text.add(ChemUtil.blinkWarning("atmosphere.noAir"));
-        if (text.isEmpty()) return;
-
-        ILookOverlay.printGeneric(g, Component.translatable(getDescriptionId()), 0xffff00, 0x404000, text);
-    }
 
     //? if >1.20.1 {
     /*public static final com.mojang.serialization.MapCodec<MachineVacuumCircuit> CODEC = simpleCodec(MachineVacuumCircuit::new);

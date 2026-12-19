@@ -2,6 +2,7 @@ package com.space_m.machine.chem;
 
 import com.hbm_m.block.machines.DummyableMachineBlock;
 import com.space_m.SpaceMod;
+import com.space_m.fluid.SpaceFluids;
 import com.space_m.machine.chem.recipe.AlkylationRecipe;
 import com.space_m.machine.chem.recipe.ChemRecipes;
 import com.space_m.machine.chem.recipe.CryoRecipe;
@@ -72,7 +73,7 @@ public final class ChemMachinesGameTest {
         check(ChemRecipes.all(level, VacuumCircuitRecipe.Type.INSTANCE).size() == 3, "3 vacuum circuit");
 
         CryoRecipe air = CryoRecipe.getOutput(level, ChemUtil.fluid("EARTHAIR"));
-        check(air != null && ChemRecipes.type(air.getOutput(0)) == ChemUtil.fluid("NITROGEN") && ChemRecipes.fill(air.getOutput(0)) == 60
+        check(air != null && ChemRecipes.type(air.getOutput(0)) == SpaceFluids.NITROGEN.fluid() && ChemRecipes.fill(air.getOutput(0)) == 60
                 && ChemRecipes.fill(air.getOutput(3)) == 5, "earthair -> N2 60 ... CO2 5");
         AlkylationRecipe petro = AlkylationRecipe.getOutput(level, ChemUtil.fluid("PETROLEUM"));
         check(petro != null && ChemRecipes.type(petro.getAcid()) == ChemUtil.fluid("SULFURIC_ACID") && ChemRecipes.fill(petro.getOutput1()) == 50, "petroleum alkylation");

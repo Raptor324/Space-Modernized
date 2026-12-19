@@ -44,12 +44,14 @@ public final class SpaceForkRules implements ForkRules {
     public static void init() {
         SpaceApi.setForkRules(INSTANCE);
         // E6: Ertrag aller Watz-Pellets 500 Mio -> 1 Mrd (Space ItemWatzPellet.EnumWatzType.yield)
-        for (WatzPelletType t : WatzPelletType.all()) t.yield = 1_000_000_000D;
+        if (SpaceConfig.get().enableForkEarthBalance) {
+            for (WatzPelletType t : WatzPelletType.all()) t.yield = 1_000_000_000D;
+        }
     }
 
     @Override
     public boolean active() {
-        return true;
+        return SpaceConfig.get().enableForkEarthBalance;
     }
 
     @Override
@@ -59,6 +61,7 @@ public final class SpaceForkRules implements ForkRules {
 
     @Override
     public int blastFurnaceFuel(ItemStack stack) {
+        if (!SpaceConfig.get().enableForkEarthBalance) return 0;
         if (stack.is(SpaceMaterialItems.POWDER_COKE_COAL.get()) || stack.is(SpaceMaterialItems.POWDER_COKE_LIGNITE.get())
                 || stack.is(SpaceMaterialItems.POWDER_COKE_PETROLEUM.get())) return 400;
         return 0;
@@ -67,7 +70,7 @@ public final class SpaceForkRules implements ForkRules {
     @Nullable
     @Override
     public NTMMaterial gunmetalZinc() {
-        return SpaceMats.MAT_ZINC;
+        return SpaceConfig.get().enableForkEarthBalance ? SpaceMats.MAT_ZINC : null;
     }
 
     @Override

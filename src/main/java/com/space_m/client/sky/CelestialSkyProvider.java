@@ -113,8 +113,8 @@ public class CelestialSkyProvider {
     public Vec3 getFogColor(ClientLevel level, float sun) {
         CBT_Atmosphere atmosphere = CelestialBody.getTrait(level, CBT_Atmosphere.class);
 
-        // The cold hard vacuum of space
-        if (atmosphere == null) return new Vec3(0, 0, 0);
+        // The cold hard vacuum of space (or destroyed star)
+        if (atmosphere == null || CelestialBody.getStar(level).hasTrait(CBT_Destroyed.class)) return new Vec3(0, 0, 0);
 
         float sunR = sun;
         float sunG = sun;
@@ -216,8 +216,8 @@ public class CelestialSkyProvider {
         CBT_Atmosphere atmosphere = CelestialBody.getTrait(level, CBT_Atmosphere.class);
         double cx = 0, cy = 0, cz = 0;
 
-        // The cold hard vacuum of space
-        if (atmosphere == null) {
+        // The cold hard vacuum of space (or destroyed star)
+        if (atmosphere == null || CelestialBody.getStar(level).hasTrait(CBT_Destroyed.class)) {
             return new Vec3(0, 0, 0);
         }
 

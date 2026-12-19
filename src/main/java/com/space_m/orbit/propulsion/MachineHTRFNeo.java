@@ -12,7 +12,6 @@ import com.hbm_m.util.BobMathUtil;
 import com.space_m.celestial.CelestialBody;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -71,43 +70,6 @@ public class MachineHTRFNeo extends StationThrusterBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, PropulsionBlockEntities.HTRF4_NEO.get(), TileEntityMachineHTRNeo::tick);
-    }
-
-    @Override
-    public void printHook(GuiGraphics g, Level world, BlockPos pos) {
-        if (!CelestialBody.inOrbit(world)) return;
-
-        if (!(world.getBlockEntity(pos) instanceof TileEntityMachineHTRNeo thruster)) return;
-
-        List<Component> text = new ArrayList<>();
-
-        if (!thruster.isFacingPrograde()) {
-            text.add(PropulsionUtil.blinkWarning("atmosphere.engineFacing"));
-        } else {
-            text.add(Component.literal("Plasma Energy: ").append(Component.literal(BobMathUtil.getShortNumber(thruster.plasmaEnergy) + "TU")
-                    .withStyle(thruster.plasmaEnergy == 0 ? ChatFormatting.RED : ChatFormatting.GREEN)));
-
-            text.add(Component.literal("Power: ").append(Component.literal(BobMathUtil.getShortNumber(thruster.getEnergyStored()) + "HE")
-                    .withStyle(thruster.getEnergyStored() < TileEntityMachineHTRNeo.maxPower ? ChatFormatting.RED : ChatFormatting.GREEN)));
-
-            int heat = (int) Math.ceil(thruster.getTemperature());
-            text.add(Component.literal("Temperature: ").append(Component.literal(heat + "K")
-                    .withStyle(heat > 123 ? ChatFormatting.RED : ChatFormatting.AQUA)));
-
-            text.add(PropulsionUtil.tankLine(thruster.getCoolantTanks()[0], true));
-            text.add(PropulsionUtil.tankLine(thruster.getCoolantTanks()[1], false));
-
-            if (!thruster.isCool()) text.add(PropulsionUtil.blinkLiteral("INSUFFICIENT COOLING"));
-
-            BlockPos port = lookedAtPort(pos, world.getBlockState(pos));
-            if (port != null) {
-                if (pos.getX() == port.getX() || pos.getZ() == port.getZ()) {
-                    text.add(Component.literal("Connect to Fusion Reactor from here"));
-                }
-            }
-        }
-
-        print(g, this, text);
     }
 
     /** Original {@code addInformation}: {@code addStandardInfo} (Umschalttaste zeigt {@code .desc}). */

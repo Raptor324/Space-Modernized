@@ -15,7 +15,7 @@ public final class SpaceTravel {
 
     public static void init() {
         // Original ModEventHandler.worldTick (Phase END): CelestialTeleporter.runQueuedTeleport()
-        TickEvent.SERVER_LEVEL_POST.register(level -> CelestialTeleporter.runQueuedTeleport(level.getServer()));
+        TickEvent.SERVER_POST.register(CelestialTeleporter::runQueuedTeleport);
         LifecycleEvent.SERVER_STOPPED.register(server -> {
             CelestialTeleporter.clearQueue();
             CelestialTime.clearCaches();

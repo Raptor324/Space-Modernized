@@ -212,7 +212,15 @@ public final class LaytheTektoThatmoGameTest {
             check(level.getChunkSource().getGenerator() instanceof CelestialChunkGenerator, body + " uses space_m:celestial");
             check(level.getMinBuildHeight() == 0 && level.getHeight() == 256, body + " height 0-255");
             int variants = 0, decor = 0;
-            for (int ccx = 0; ccx < 3; ccx++) for (int ccz = 0; ccz < 3; ccz++) {
+            // Water plants require submerged silt. Spawn can be on a dry island.
+            int startX = 0;
+            if (body.equals("laythe")) {
+                while (startX < 512 && !level.getNoiseBiome(startX * 4 + 6, 15, 6).is(BiomeGenBaseLaythe.laytheOcean.key)) {
+                    startX += 16;
+                }
+                check(startX < 512, "laythe: no ocean found for decoration test");
+            }
+            for (int ccx = startX; ccx < startX + 3; ccx++) for (int ccz = 0; ccz < 3; ccz++) {
                 ChunkAccess chunk = level.getChunk(ccx, ccz);
                 for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = 1; y < 128; y++) {
                     BlockState s = chunk.getBlockState(new BlockPos(ccx * 16 + x, y, ccz * 16 + z));

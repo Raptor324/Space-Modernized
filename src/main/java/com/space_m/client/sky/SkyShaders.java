@@ -24,6 +24,9 @@ public final class SkyShaders {
     public static final SkyShader POINT_TEX = new SkyShader("point_tex");
     /** Wetter mit Lichtkarte ({@code WeatherProviderCelestial}, GL_COMBINE-Ersatz). */
     public static final SkyShader WEATHER = new SkyShader("weather", "weather");
+    public static final SkyShader POS_TEX_COLOR = new SkyShader("pos_tex_color");
+    public static final SkyShader POS_COLOR = new SkyShader("pos_color");
+    public static final SkyShader SKY_COMPOSITE = new SkyShader("sky_composite", "sky_composite");
 
     private static final Map<String, SkyShader> BODY_SHADERS = new HashMap<>();
 
@@ -43,7 +46,7 @@ public final class SkyShaders {
 
     /** Ressourcen neu geladen: Programme beim naechsten Gebrauch neu bauen. */
     public static void reload() {
-        for (SkyShader s : new SkyShader[] {FLESH, CRESCENT, ATMOSPHERE, ATMOSPHERE_EMISSIVE, LIGHTNING, NUKE, NIGHT_LIGHTS, SWARM, POINT_TEX, WEATHER}) {
+        for (SkyShader s : new SkyShader[] {FLESH, CRESCENT, ATMOSPHERE, ATMOSPHERE_EMISSIVE, LIGHTNING, NUKE, NIGHT_LIGHTS, SWARM, POINT_TEX, WEATHER, POS_TEX_COLOR, POS_COLOR, SKY_COMPOSITE}) {
             s.cleanup();
         }
         BODY_SHADERS.values().forEach(SkyShader::cleanup);

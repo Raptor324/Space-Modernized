@@ -49,6 +49,7 @@ public final class SpaceRegistry {
         SpaceFluids.init();
         // R1-B: Dimensions-Framework (Generator/Biomquelle/Features) + Koerper-Bloecke (vor SpaceBlocks.init)
         com.space_m.dim.SpaceWorldgen.init();
+        SpaceFluids.registerDeferred();
         // R4-B: Feldfruechte + Gummi-Ackerboden (Bloecke vor SpaceBlocks.init), Trankeffekt run
         com.space_m.item.SpaceCrops.init();
         com.space_m.deco.SpaceDeco.init(); // R9-B2 Deko-/Restbloecke (Staemme, Fleisch, Tor, Erdbeeren ...)

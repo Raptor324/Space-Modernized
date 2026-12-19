@@ -39,6 +39,7 @@ public final class SpaceMod {
         // NeoForge: Architectury loest die Mod-Bus selbst auf.
         // Fremde Creative-Tabs direkt ueber das Loader-Ereignis befuellen (Architectury-modify stuerzt auf NeoForge ab, siehe SpaceTabFill).
         modBus.addListener(com.space_m.main.SpaceTabFill::onBuildContents);
+        modBus.addListener(com.space_m.platform.CapabilityHooks::registerCapabilities);
         SpaceRegistry.init();
     }
     *///?}
