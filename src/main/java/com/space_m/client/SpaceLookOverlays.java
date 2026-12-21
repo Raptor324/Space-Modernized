@@ -24,6 +24,7 @@ import com.space_m.lifesupport.TileEntityAirPump;
 import com.space_m.lifesupport.TileEntityAirScrubber;
 import com.space_m.lifesupport.TileEntityAlgaeFilm;
 import com.space_m.lifesupport.client.LookOverlayText;
+import com.space_m.lifesupport.client.LookOverlayText;
 import com.space_m.machine.atmo.AtmoFluids;
 import com.space_m.machine.atmo.AtmoTowerBlock;
 import com.space_m.machine.atmo.AtmoTowerBlockEntity;
@@ -187,7 +188,7 @@ public final class SpaceLookOverlays {
     }
 
     private static void printGeneric(GuiGraphics g, Block block, List<Component> text) {
-        ILookOverlay.printGeneric(g, Component.translatable(block.getDescriptionId()), 0xffff00, 0x404000, text);
+        LookOverlayText.print(g, Component.translatable(block.getDescriptionId()), 0xffff00, 0x404000, text);
     }
 
     private static void renderAirPump(GuiGraphics guiGraphics, Level world, BlockPos pos, BlockAirPump block) {

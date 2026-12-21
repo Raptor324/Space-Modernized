@@ -3,7 +3,7 @@ package com.space_m.orbit.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.hbm_m.interfaces.ILookOverlay;
+import com.space_m.lifesupport.client.LookOverlayText;
 import com.hbm_m.inventory.fluid.FluidType;
 import com.hbm_m.inventory.fluid.tank.FluidTank;
 import com.hbm_m.util.BobMathUtil;
@@ -38,7 +38,7 @@ public final class StationOverlay {
             List<Component> text = new ArrayList<>();
             text.add(Component.literal("! ! ! ").append(Component.translatable("atmosphere.noOrbit")).append(" ! ! !")
                     .withStyle(s -> s.withColor(BobMathUtil.getBlink() ? 0xff0000 : 0xffff00)));
-            ILookOverlay.printGeneric(g, title, 0xffff00, 0x404000, text);
+            LookOverlayText.print(g, title, 0xffff00, 0x404000, text);
             return;
         }
 
@@ -102,7 +102,7 @@ public final class StationOverlay {
 
         if (text.isEmpty()) return;
 
-        ILookOverlay.printGeneric(g, title, 0xffff00, 0x404000, text);
+        LookOverlayText.print(g, title, 0xffff00, 0x404000, text);
     }
 
 }
