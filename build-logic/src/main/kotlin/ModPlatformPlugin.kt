@@ -375,7 +375,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				tasks.named("javadocJar").get()
 			)
 			into(rootProject.layout.buildDirectory.file("libs/$modVersion"))
-			dependsOn("build")
+			dependsOn("assemble")
 		}
 	}
 
