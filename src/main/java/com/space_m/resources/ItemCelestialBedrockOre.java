@@ -48,7 +48,7 @@ public class ItemCelestialBedrockOre extends Item implements ITooltipProvider {
         SOLVENT,
         RAD;
 
-        /** Lang (HBM-Modernized): {@code item.bedrock_ore.trait.*} des Originals. */
+        /** Lang (NTM Modernized): {@code item.bedrock_ore.trait.*} des Originals. */
         public String langKey() {
             return "tooltip.hbm_m.bedrock_ore.trait." + name().toLowerCase(Locale.ROOT);
         }

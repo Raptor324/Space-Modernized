@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.Block;
 /**
  * Bloecke des Dres (Original {@code ModBlocks}): {@code dres_rock} (neu in NTM Space, Textur {@code dresbase}) und die
  * Dres-Varianten (Metadatum {@code Body.DRES}) aller Erze aus {@code WorldGeneratorCelestial} und
- * {@code WorldGeneratorDres}. Die Oberflaeche {@code sellafield_slaked} ist schon in HBM-Modernized.
+ * {@code WorldGeneratorDres}. Die Oberflaeche {@code sellafield_slaked} ist schon in NTM Modernized.
  *
  * <p>{@code ore_niobium} ist neu in NTM Space, {@code ore_lanthanium}/{@code ore_coltan} haben in 1.7.10 keine
- * Oberwelt-Variante in HBM-Modernized ({@code coltan_ore} = Kerbin): Werte 1:1 {@code ModBlocks}
+ * Oberwelt-Variante in NTM Modernized ({@code coltan_ore} = Kerbin): Werte 1:1 {@code ModBlocks}
  * (Niob 5/10, Lanthan/Coltan 15/10).
  */
 public final class DresBlocks {

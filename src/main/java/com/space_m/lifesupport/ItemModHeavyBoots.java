@@ -27,9 +27,8 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>Port: Das Original tickt ueber {@code onArmorTick} (getragen) bzw. {@code modUpdate} (als Mod) auf Client UND
  * Server; HBM ruft {@code modUpdate} nur serverseitig auf, Spielerbewegung ist aber clientseitig. Deshalb laufen
- * beide Wege ueber {@link LifeSupportEvents} (Spieler-Tick, beide Seiten). Getragen: {@link Equipable} (Stiefelslot).
- * Abweichung: die Beine-Darstellung ({@code armorRender}, Textur {@code armor/heavy_boots.png}) entfaellt, weil
- * Vanilla nur {@code ArmorItem} als Ruestung zeichnet und HBMs Mod-Tisch {@code ItemArmorMod} (kein ArmorItem) verlangt.
+ * beide Wege ueber {@link LifeSupportEvents} (Spieler-Tick, beide Seiten). Getragen: {@link Equipable} (Stiefelslot)
+ * und 3D-Beinmodell ueber {@link HeavyBootsAccessoryRenderer} (registriert in {@code ArmorAccessoryRegistry}).
  */
 public class ItemModHeavyBoots extends ItemArmorMod implements Equipable {
 

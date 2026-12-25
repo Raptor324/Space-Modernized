@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * R4-B: Tiegel-Legierungen von NTM Space ({@code CrucibleRecipes}, Space-Zuwachs) in HBM-Modernizeds
+ * R4-B: Tiegel-Legierungen von NTM Space ({@code CrucibleRecipes}, Space-Zuwachs) in NTM Modernizeds
  * {@link CrucibleRecipes#recipeOrderedList}/{@code recipeNameMap} (oeffentlich, Java-Rezepte ohne JSON):
  * {@code crucible.hsss} (Edelstahl-Schnellarbeitsstahl), {@code crucible.arse} (Galliumarsenid),
  * {@code crucible.stainless} (Edelstahl). Werte 1:1.

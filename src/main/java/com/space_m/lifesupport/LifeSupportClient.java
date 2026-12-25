@@ -39,6 +39,10 @@ public final class LifeSupportClient {
     /** Aus {@code SpaceClient.setup()}. */
     public static void setup() {
         // BERs migrated to Nucleus declarative specs in SpaceMachineRenderers
+        com.hbm_m.client.render.armor.ArmorAccessoryRegistry.registerWorn(
+                EquipmentSlot.FEET,
+                com.space_m.item.SpaceItems.HEAVY_BOOTS.get(),
+                HeavyBootsAccessoryRenderer.INSTANCE);
     }
 
     private static void addSealTooltip(ItemStack stack, List<Component> lines) {

@@ -18,7 +18,7 @@ import net.minecraft.world.level.material.Fluid;
 
 /**
  * Nutzerentscheidung E1-E17 (2026-10-12): Im Addon gilt alles 1:1 wie NTM Space - auch die Fork-Abweichungen, die
- * das Spiel auf der Erde veraendern. HBM-Modernized fragt sie ueber {@link ForkRules} ab ({@code SpaceApi.fork()});
+ * das Spiel auf der Erde veraendern. NTM Modernized fragt sie ueber {@link ForkRules} ab ({@code SpaceApi.fork()});
  * ohne Addon bleibt HBM beim Master.
  *
  * <ul>

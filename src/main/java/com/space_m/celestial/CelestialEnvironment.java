@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 
 /**
- * Implementierung von {@link SpaceEnvironment} fuer HBM-Modernized: beantwortet alle Umweltfragen aus dem
+ * Implementierung von {@link SpaceEnvironment} fuer NTM Modernized: beantwortet alle Umweltfragen aus dem
  * Himmelskoerper-Modell ({@link CelestialBody}, Traits, {@link SolarSystem}). Registriert beim Start
  * ({@link CelestialRegistry#init()}) ueber {@code SpaceApi.setEnvironment}.
  *

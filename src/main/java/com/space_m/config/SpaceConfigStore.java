@@ -23,7 +23,7 @@ import com.mojang.logging.LogUtils;
 import com.space_m.platform.SpacePlatform;
 
 /**
- * JSON-Speicher fuer {@link SpaceConfig} - gleiches Schema wie HBM-Modernized ({@code HbmConfigStore}):
+ * JSON-Speicher fuer {@link SpaceConfig} - gleiches Schema wie NTM Modernized ({@code HbmConfigStore}):
  * flaches Objekt {@code "<Originalschluessel>": "<Wert>"} plus {@code "_desc_<Schluessel>"}-Kommentare.
  * Unbekannte Schluessel werden ignoriert, kaputte Dateien fuehren zu Standardwerten (Datei bleibt unangetastet),
  * Zahlen werden auf {@link ConfigEntry#min()}/{@link ConfigEntry#max()} begrenzt.

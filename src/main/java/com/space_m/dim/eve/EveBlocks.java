@@ -37,7 +37,7 @@ import net.minecraft.world.level.material.MapColor;
  * {@code WorldGeneratorCelestial}, {@code WorldGeneratorEve} und {@code ChunkProviderEve} auf der Eve erzeugen.
  *
  * <p>{@code basalt}, {@code basalt_smooth}, {@code ore_depth_nether_neodymium} ({@code depth_nether_neodymium}),
- * {@code stone_depth} und {@code sulfuric_acid_block} gibt es schon in HBM-Modernized.
+ * {@code stone_depth} und {@code sulfuric_acid_block} gibt es schon in NTM Modernized.
  */
 public final class EveBlocks {
 
@@ -70,7 +70,7 @@ public final class EveBlocks {
     /**
      * {@code mercury_fluid = new GenericFluid("mercury_fluid").setDensity(1840).setViscosity(1000).setTemperature(273)};
      * {@code BlockFluidClassic} mit Standard-{@code quantaPerBlock} 8 (= Vanilla {@code dropOff} 1), Tickrate =
-     * Viskositaet / 200 = 5 (wie HBM-Modernized {@code WorldFluids.SULFURIC_ACID}, gleiche Werte).
+     * Viskositaet / 200 = 5 (wie NTM Modernized {@code WorldFluids.SULFURIC_ACID}, gleiche Werte).
      */
     @SuppressWarnings("unchecked")
     private static final SimpleArchitecturyFluidAttributes MERCURY_ATTRIBUTES = SimpleArchitecturyFluidAttributes

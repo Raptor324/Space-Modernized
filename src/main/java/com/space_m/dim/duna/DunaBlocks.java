@@ -57,7 +57,7 @@ public final class DunaBlocks {
 
     /**
      * {@code stone_resource} Metadatum {@code EnumStoneType.CALCIUM} ({@code BlockResourceStone}, Material.rock,
-     * 5.0/10.0, Textur {@code stone_resource.calcium}; droppt sich selbst). HBM-Modernized hat nur die
+     * 5.0/10.0, Textur {@code stone_resource.calcium}; droppt sich selbst). NTM Modernized hat nur die
      * 1.7.10-Typen ({@code stone_resource_limestone} ...), daher hier unter demselben Namensschema.
      */
     public static final RegistrySupplier<Block> STONE_RESOURCE_CALCIUM = PlanetOres.pickaxe(SpaceBlocks.registerWithItem("stone_resource_calcium",

@@ -36,7 +36,7 @@ import net.minecraft.world.level.material.Fluid;
 /**
  * Creative-Tabs des Originals. NTM Space fuehrt <b>keine eigenen Tabs</b> ein, sondern sortiert seine Inhalte
  * in die neun Tabs von {@code MainRegistry} (1.7.10) ein: partsTab, controlTab, templateTab, blockTab,
- * machineTab, nukeTab, missileTab, weaponTab, consumableTab. HBM-Modernized bildet genau diese neun nach
+ * machineTab, nukeTab, missileTab, weaponTab, consumableTab. NTM Modernized bildet genau diese neun nach
  * ({@code com.hbm_m.main.ModCreativeTabs}); das Addon haengt seine Eintraege dort an ({@link SpaceTabFill},
  * Loader-Ereignis, beide Loader). Reihenfolge = Reihenfolge der {@link #add}-Aufrufe.
  * <p>
@@ -46,7 +46,7 @@ import net.minecraft.world.level.material.Fluid;
  */
 public final class SpaceCreativeTabs {
 
-    /** Original-Tab (1.7.10 {@code MainRegistry.xTab}) -> Registry-ID des Tabs in HBM-Modernized. */
+    /** Original-Tab (1.7.10 {@code MainRegistry.xTab}) -> Registry-ID des Tabs in NTM Modernized. */
     public enum Tab {
         /** partsTab "tabParts": ingots, nuggets, wires, machine parts */
         PARTS("ntm_parts_tab"),

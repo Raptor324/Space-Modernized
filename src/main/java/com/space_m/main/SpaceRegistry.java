@@ -65,7 +65,7 @@ public final class SpaceRegistry {
         SpaceMenus.init();
         SpaceEntities.init();
 
-        // Space-Eintraege in die 9 Original-Tabs (in HBM-Modernized registriert)
+        // Space-Eintraege in die 9 Original-Tabs (in NTM Modernized registriert)
         SpaceCreativeTabs.init();
 
         // R1-A: Sonnensystem/Himmelskoerper, SpaceEnvironment bei HBM anmelden, Trait-Ticks + Sync

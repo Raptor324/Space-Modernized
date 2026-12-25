@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
  * Bloecke der Mun (Original {@code ModBlocks}): {@code moon_rock} (neu in NTM Space) und die Mun-Varianten
  * (Metadatum {@code Body.MUN}) aller Erze, die {@code WorldGeneratorCelestial}, {@code WorldGeneratorMoon} und
  * {@code ChunkProviderMoon} auf der Mun erzeugen. {@code moon_turf} (Oberflaeche) und {@code basalt}
- * (Mare/"Meer") sind schon in HBM-Modernized ({@code hbm_m:moon_turf}, {@code hbm_m:basalt}).
+ * (Mare/"Meer") sind schon in NTM Modernized ({@code hbm_m:moon_turf}, {@code hbm_m:basalt}).
  *
  * <p>Werte (Haerte/Widerstand/Klasse) 1:1 aus {@code ModBlocks}; Texturen/Modelle/Beute/Lang unter
  * {@code assets|data/space_m} (Skript {@code scratchpad/sR1b_resources.py}).

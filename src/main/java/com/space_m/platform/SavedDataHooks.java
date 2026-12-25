@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /**
- * SavedData laden/anlegen (Muster {@code AnnihilatorPoolManager.get} in HBM-Modernized):
+ * SavedData laden/anlegen (Muster {@code AnnihilatorPoolManager.get} in NTM Modernized):
  * 1.20.1 {@code computeIfAbsent(load, ctor, name)}, 1.21.1 {@code computeIfAbsent(SavedData.Factory, name)}.
  *
  * <p>Je Dimension ({@link #get}) fuer Atmosphaeren-Blobs/Stationen; global ({@link #global}) - in der Overworld

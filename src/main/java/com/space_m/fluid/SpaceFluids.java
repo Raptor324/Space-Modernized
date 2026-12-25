@@ -59,7 +59,7 @@ import net.minecraft.world.level.material.Fluid;
  * Einsortierung in die Fluid-Identifier-Reihenfolge ({@code Fluids.metaOrder} des Space-Zweigs).
  *
  * <p>Von den 62 im Original deklarierten Feldern sind drei keine eigenen Space-Fluide:
- * {@code "earthair"} (EARTHAIR) ist HBM-Modernized {@code hbm_m:air} (Entscheidung R1-A, {@code CelestialFluids.EARTHAIR});
+ * {@code "earthair"} (EARTHAIR) ist NTM Modernized {@code hbm_m:air} (Entscheidung R1-A, {@code CelestialFluids.EARTHAIR});
  * {@code "hyaluronic"} und {@code "laytheair"} sind im Original auskommentiert ({@code //public static FluidType ...})
  * und existieren dort nicht. Siehe {@link #NOT_REGISTERED}.
  *

@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
  * Original-Klasse: CBT_Atmosphere
  *
  * <p>Abweichung (technisch noetig): {@code FluidType} -> Fluid-Registry-ID; NBT/Netz speichern die ID als Text statt
- * der Original-Zahl ({@code FluidType.getID()} existiert in HBM-Modernized nicht und waere nicht stabil).
+ * der Original-Zahl ({@code FluidType.getID()} existiert in NTM Modernized nicht und waere nicht stabil).
  */
 public class CBT_Atmosphere extends CelestialBodyTrait {
 

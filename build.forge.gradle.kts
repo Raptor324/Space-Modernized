@@ -78,7 +78,7 @@ legacyForge {
 			programArgument(datagenOutput.absolutePath)
 			programArgument("--existing")
 			programArgument(existingResources.absolutePath)
-			// Modelle/Texturen von HBM-Modernized (Eltern-Modelle, gemeinsame Texturen) fuer den ExistingFileHelper.
+			// Modelle/Texturen von NTM Modernized (Eltern-Modelle, gemeinsame Texturen) fuer den ExistingFileHelper.
 			programArgument("--existing-mod")
 			programArgument("hbm_m")
 		}
@@ -109,10 +109,10 @@ repositories {
 dependencies {
 	annotationProcessor("org.spongepowered:mixin:${libs.versions.mixin.get()}:processor")
 
-	// Architectury вЂ” compile+runtime, NOT jarJar (HBM-Modernized already bundles it)
+	// Architectury вЂ” compile+runtime, NOT jarJar (NTM Modernized already bundles it)
 	"modImplementation"("dev.architectury:architectury-forge:${prop("deps.architectury")}")
 
-	// HBM-Modernized вЂ” required dependency.
+	// NTM Modernized вЂ” required dependency.
 	// If hbm.local.path is set in local.properties, a local jar is used;
 	// otherwise it is pulled from Modrinth (for CI and other developers).
 	"modImplementation"(hbmDependency(stonecutter.current.project))

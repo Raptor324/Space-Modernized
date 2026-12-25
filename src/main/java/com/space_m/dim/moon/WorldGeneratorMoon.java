@@ -25,7 +25,7 @@ import dev.architectury.event.events.common.LifecycleEvent;
  *
  * <p><b>Mun-Basis</b> ({@code NBTStructure.registerStructure(moonDimension, SpawnCondition "mun_base")}): Jigsaw-Pools
  * start/default/connect 1:1, Teile aus {@code assets/space_m/structures/munbase/*.nbt} (umgesetzt mit
- * {@code scratchpad/sR1b_struct.py}). Angemeldet wird ueber die NBTStructure-Schnittstelle von HBM-Modernized unter
+ * {@code scratchpad/sR1b_struct.py}). Angemeldet wird ueber die NBTStructure-Schnittstelle von NTM Modernized unter
  * der Original-Dimensions-ID 413015 (das HBM-API ist int-basiert); erzeugt wird sie ueber
  * {@code data/space_m/worldgen/structure|structure_set/mun_structures.json} ({@code hbm_m:ntm}/{@code hbm_m:ntm_grid}
  * mit {@code "dimension": 413015}, W-B1). Angemeldet wird nach der Block-Registrierung ({@code SETUP}), weil

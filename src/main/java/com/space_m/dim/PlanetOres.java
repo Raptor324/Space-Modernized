@@ -27,9 +27,9 @@ import net.minecraft.world.level.material.MapColor;
  * (z.B. {@code ore_lithium_mun}). Modell {@code space_m:block/planet_ore}: zwei Wuerfel, unten das Gestein, oben
  * das Original-Overlay (cutout) - dieselbe Zwei-Schichten-Darstellung wie {@code RenderBlockMultipass}.
  * Name/Lang wie im Original ({@code tile.<erz>.name}), Beute wie das Erz der Oberwelt (Kerbin-Variante in
- * HBM-Modernized) mit Behutsamkeit = die Koerper-Variante selbst.
+ * NTM Modernized) mit Behutsamkeit = die Koerper-Variante selbst.
  *
- * <p>Die Kerbin-Variante (Metadatum 1) ist das Erz von HBM-Modernized bzw. Vanilla und wird hier nicht angelegt.
+ * <p>Die Kerbin-Variante (Metadatum 1) ist das Erz von NTM Modernized bzw. Vanilla und wird hier nicht angelegt.
  * Neue Koerper (R3) rufen {@link #ore} in ihrer {@code <Koerper>Blocks}-Klasse auf.
  */
 public final class PlanetOres {
@@ -52,7 +52,7 @@ public final class PlanetOres {
 
     /**
      * Standard-Steinwerte des Originals: {@code setHardness(h).setResistance(r)} (1.7.10-Widerstand; in 1.20 wie
-     * HBM-Modernized {@code r * 0.6}, weil 1.7.10 intern {@code r * 3} speichert und Explosionen durch 5 teilen).
+     * NTM Modernized {@code r * 0.6}, weil 1.7.10 intern {@code r * 3} speichert und Explosionen durch 5 teilen).
      */
     public static BlockBehaviour.Properties rock(float hardness, float resistance1710) {
         return BlockBehaviour.Properties.of()

@@ -24,7 +24,7 @@ import net.minecraft.world.level.material.Fluids;
  * Teil-Renderer) zusammen mit den Space-Feldern von {@code ItemCustomMissilePart} (Typ, Anschlussgroessen, Treibstoff bzw.
  * Nutzlasttyp, Tankgroesse, Masse, Schub, ISP).
  *
- * <p>Abweichung (technisch noetig): HBM-Modernized fuehrt Raptors {@code ItemCustomMissilePart} im Master-Stand ohne Masse,
+ * <p>Abweichung (technisch noetig): NTM Modernized fuehrt Raptors {@code ItemCustomMissilePart} im Master-Stand ohne Masse,
  * Schub und ISP; dessen Code wird nicht angefasst. Die Space-Werte stehen deshalb hier, gebunden an die Registry-ID des Items
  * ({@code hbm_m:mp_*}, {@code hbm_m:sat_*} bzw. die Space-neuen {@code space_m:*}). Eintraege, deren Item (noch) nicht
  * registriert ist (Space-Satelliten aus R6), bleiben bis dahin unaufgeloest. Die Teile-Tabelle steht in {@link RocketParts}.

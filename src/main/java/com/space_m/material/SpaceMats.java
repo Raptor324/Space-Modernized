@@ -23,7 +23,7 @@ import net.minecraft.world.level.ItemLike;
 
 /**
  * R4-B: Giesserei-Materialien von NTM Space ({@code com.hbm.inventory.material.Mats}, Space-Zuwachs) im
- * Materialsystem von HBM-Modernized ({@link Mats#orderedList}/{@code matById}, oeffentliche Fabriken
+ * Materialsystem von NTM Modernized ({@link Mats#orderedList}/{@code matById}, oeffentliche Fabriken
  * {@code makeSmeltable/makeNonSmeltable/makeAdditive}). IDs, Namen (= Ore-Dictionary-Namen), Farben und Autogen-Formen
  * 1:1; nur mit installiertem Addon vorhanden.
  *

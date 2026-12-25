@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/images/Space-enl.png" alt="Space-Modernized" width="160" />
-  <h1>Space-Modernized</h1>
+  <img src="docs/space_banner.png" alt="Space-Modernized" />
 </div>
 
 ***
@@ -10,7 +9,7 @@
 **Status:** Beta (`0.1.0-beta`) \
 **Minecraft Versions:** 1.20.1 (Forge) / 1.21.1 (NeoForge) \
 **Mod ID:** `space_m` \
-**Required Dependencies:** HBM-Modernized (`hbm_m`), Architectury API \
+**Required Dependencies:** NTM Modernized (`hbm_m`), Architectury API (comes with NTM) \
 **License:** GPL-3.0-only (see [License](#-license))
 
 ***
@@ -32,7 +31,7 @@
 
 ## About
 
-**Space-Modernized** is a modernized port of the well-known **NTM Space** addon for HBM's Nuclear Tech Mod, built exclusively for **[HBM-Modernized](https://github.com/Raptor324/HBM-Modernized)** on Minecraft 1.20.1 (Forge) and 1.21.1 (NeoForge).
+**Space-Modernized** is a modernized port of the well-known **NTM Space** addon for HBM's Nuclear Tech Mod, built exclusively for **[NTM Modernized](https://github.com/Raptor324/HBM-Modernized)** on Minecraft 1.20.1 (Forge) and 1.21.1 (NeoForge).
 
 Explore celestial bodies, build rockets and orbital stations, manage atmospheres and life support, launch satellites, and harness space-tier industrial machinery on a modern codebase and rendering pipeline.
 
@@ -42,7 +41,7 @@ This project is an independent port and is not an official release of HBM/NTM or
 
 ## Source And Attribution
 
-This project is a modernized port derived from **NTM Space** for Minecraft 1.7.10 and built on top of **[HBM-Modernized](https://github.com/Raptor324/HBM-Modernized)** (derived from **[Hbm's Nuclear Tech Mod](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT)**). The original NTM Space and HBM/NTM authors and contributors retain credit and copyright in the original code, assets, and gameplay design.
+This project is a modernized port derived from **NTM Space** for Minecraft 1.7.10 and built on top of **[NTM Modernized](https://github.com/Raptor324/HBM-Modernized)** (derived from **[Hbm's Nuclear Tech Mod](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT)**). The original NTM Space and HBM/NTM authors and contributors retain credit and copyright in the original code, assets, and gameplay design.
 
 All modernization work — the 1.20.1/1.21.1 codebase, multi-loader platform layer, and rendering integration — is authored by **FuchsDev**, **RaptorDev**, and contributors (see [gradle.properties](gradle.properties)).
 
@@ -77,7 +76,7 @@ Before committing, make sure the active Stonecutter project is set to `1.20.1-fo
 ## 📦 Installation
 
 1. Install **Forge 1.20.1** or **NeoForge 1.21.1**
-2. Install **HBM-Modernized** (`hbm_m`) and **Architectury API** for your Minecraft version
+2. Install **NTM Modernized** (`hbm_m`) and **Architectury API** for your Minecraft version
 3. Download the latest **Space-Modernized** `.jar` from [Releases](../../releases)
 4. Place all `.jar` files in your `mods` folder
 

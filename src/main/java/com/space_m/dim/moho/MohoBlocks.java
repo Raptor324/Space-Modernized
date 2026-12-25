@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
  * Bloecke des Moho (Original {@code ModBlocks}, NTM Space): {@code moho_stone} (Planetengestein), {@code moho_regolith}
  * (Oberflaeche) und die Moho-Varianten (Metadatum {@code Body.MOHO}) aller Erze aus {@code WorldGeneratorCelestial} und
  * {@code WorldGeneratorMoho}. {@code basalt}, {@code ore_basalt_*} (Original {@code ore_basalt} Meta 0-4),
- * {@code volcano_core}, {@code geysir_nether} gibt es schon in HBM-Modernized.
+ * {@code volcano_core}, {@code geysir_nether} gibt es schon in NTM Modernized.
  */
 public final class MohoBlocks {
 

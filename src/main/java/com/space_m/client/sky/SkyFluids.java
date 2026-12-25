@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Weitere Fluid-Kennungen, die nur der Himmel vergleicht (Ergaenzung zu {@code com.space_m.celestial.CelestialFluids}):
- * Original {@code Fluids.CARBONDIOXIDE/CHLORINE/RADIOSOLVENT} (in HBM-Modernized vorhanden) und {@code CHLOROMETHANE}
+ * Original {@code Fluids.CARBONDIOXIDE/CHLORINE/RADIOSOLVENT} (in NTM Modernized vorhanden) und {@code CHLOROMETHANE}
  * (Space-Fluid, R4).
  */
 public final class SkyFluids {

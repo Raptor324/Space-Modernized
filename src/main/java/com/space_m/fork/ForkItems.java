@@ -22,7 +22,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 /**
- * E11/E12 (Nutzerentscheidung 2026-10-12): Fork-Gegenstaende, die HBM-Modernized nicht hat.
+ * E11/E12 (Nutzerentscheidung 2026-10-12): Fork-Gegenstaende, die NTM Modernized nicht hat.
  * <ul>
  *   <li>Kassetten "Ducc" ({@code TrackType.DISEMBODIED}) und "Xbox Live" ({@code SUICIDE}) - Space {@code ItemCassette}.</li>
  *   <li>NITAN-Ambrosia ({@code flask_infusion} Meta NITAN): {@code nitanCount + 1}, Ambrosia 3 min, Resistenz IV 3 min.</li>

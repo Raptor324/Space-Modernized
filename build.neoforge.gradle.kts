@@ -88,10 +88,10 @@ repositories {
 }
 
 dependencies {
-	// Architectury — compile+runtime, NOT jarJar (HBM-Modernized already bundles it)
+	// Architectury — compile+runtime, NOT jarJar (NTM Modernized already bundles it)
 	implementation("dev.architectury:architectury-neoforge:${prop("deps.architectury")}")
 
-	// HBM-Modernized — required dependency.
+	// NTM Modernized — required dependency.
 	// If hbm.local.path is set in local.properties, a local jar is used;
 	// otherwise it is pulled from Modrinth (for CI and other developers).
 	// NeoForge MDG has no modImplementation — compileOnly+runtimeOnly is equivalent.

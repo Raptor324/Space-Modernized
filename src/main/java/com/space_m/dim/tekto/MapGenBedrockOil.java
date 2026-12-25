@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code tektoBedrockOilSpawn}): Grundgestein-Oellager (Raute |x|+|y|+|z| &lt;= 6 in y 0-4) und 50 Oelflecken an der
  * Oberflaeche; die Space-Fassung macht aus Tekto-Schlick/-Gras/Vinylsand {@code sellafield_slaked}.
  * {@code block} + {@code meta} = Koerper-Variante ({@code ore_bedrock_oil_tekto}). Die Oberwelt-Fassung lebt in
- * HBM-Modernized ({@code com.hbm_m.world.gen.terrain.MapGenBedrockOil}).
+ * NTM Modernized ({@code com.hbm_m.world.gen.terrain.MapGenBedrockOil}).
  */
 public class MapGenBedrockOil extends MapGenBase {
 

@@ -7,7 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * NTM-Space-Fassung von {@code com.hbm.render.util.BeamPronter} mit dem neuen Alpha-Parameter (Space hat
- * {@code prontBeam(..., float alpha)} ergaenzt; HBM-Modernized hat die Master-Fassung ohne Alpha). Zeichnet ueber
+ * {@code prontBeam(..., float alpha)} ergaenzt; NTM Modernized hat die Master-Fassung ohne Alpha). Zeichnet ueber
  * {@link SkyGL}/{@link SkyTess} im Himmel von Thatmo. Wellenformen/Farben/Schichten 1:1.
  */
 public final class SkyBeamPronter {

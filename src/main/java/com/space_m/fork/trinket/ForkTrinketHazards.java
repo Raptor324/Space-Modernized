@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li>{@code bobblehead} Meta 22 = JUICE -> {@code ASBESTOS 1} (Addon-Wackelkopf {@code space_m:bobblehead}, Typ JUICE)</li>
  *   <li>{@code bobblehead} Meta 25 = MICROWAVE -> {@code GLITCH 1} (HBM-Wackelkopf {@code hbm_m:bobblehead}, Typ MICROWAVE)</li>
  * </ul>
- * Der Typ steht in HBM-Modernized im Stapel-NBT ({@link TrinketBlockItem#getType}), eine Gegenstandsregel je Typ gibt es
+ * Der Typ steht in NTM Modernized im Stapel-NBT ({@link TrinketBlockItem#getType}), eine Gegenstandsregel je Typ gibt es
  * nicht - deshalb ein stapelabhaengiger {@link HazardTransformerBase} in {@link HazardSystem#trafos} (Original
  * {@code HazardSystem.register(ItemStack, data)} = Regel je Metadatum, zusaetzlich zu den Gegenstandsregeln).
  */

@@ -25,10 +25,10 @@ import net.minecraft.world.item.Rarity;
  * von {@code item_expensive}, {@code circuit}, {@code chunk_ore}, {@code ore_byproduct}, {@code pellet_rtg_depleted},
  * {@code powder_coke}, {@code mineral_fragment} und Autogen-Formen der Space-Materialien). AUTOMATISCH ERZEUGT durch
  * {@code scratchpad/sR4b_gen.py} - Registry-ID = Original-{@code setUnlocalizedName}; Metadaten-Varianten nach
- * HBM-Modernized-Muster {@code <basis>_<variante>} bzw. (Schaltkreise) Enum-Name klein wie {@code atomic_clock}.
+ * NTM Modernized-Muster {@code <basis>_<variante>} bzw. (Schaltkreise) Enum-Name klein wie {@code atomic_clock}.
  *
  * <p>Nicht hier: Raketenteile/Transporter-Linker (R5), Satelliten (R6), Festplatte voll (R7), Engelsspawner (R8),
- * Schallplatten (R4-D); {@code strawberry}/{@code pellet_rtg_berkelium} gibt es schon in HBM-Modernized.
+ * Schallplatten (R4-D); {@code strawberry}/{@code pellet_rtg_berkelium} gibt es schon in NTM Modernized.
  */
 public final class SpaceMaterialItems {
 

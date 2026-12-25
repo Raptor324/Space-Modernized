@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * Tags des Addons, die Original-Schnittstellen ersetzen (SPACE_PORT.md 2c, "Tags statt Interfaces"):
- * HBM-Modernized muss die Space-Klassen nicht kennen, Inhalte melden sich per Datapack an.
+ * NTM Modernized muss die Space-Klassen nicht kennen, Inhalte melden sich per Datapack an.
  */
 public final class SpaceTags {
     private SpaceTags() {}

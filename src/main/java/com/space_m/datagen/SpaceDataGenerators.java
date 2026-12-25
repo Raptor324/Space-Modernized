@@ -19,11 +19,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Datagen des Addons (nur 1.20.1-Forge, wie HBM-Modernized; NeoForge nimmt {@code src/generated/resources} und
+ * Datagen des Addons (nur 1.20.1-Forge, wie NTM Modernized; NeoForge nimmt {@code src/generated/resources} und
  * stellt Pfade/Formate in {@code processResources} um). Lauf: {@code :1.20.1-forge:runData}.
  *
  * <p>Provider: Lang en_us/ru_ru ({@link SpaceLang} + {@link SpaceLanguageProvider}), Blockstates/Blockmodelle,
- * Item-Modelle, Block-Loot, Block-/Item-/Entity-Tags. Fehlende Texturen von HBM-Modernized werden ueber
+ * Item-Modelle, Block-Loot, Block-/Item-/Entity-Tags. Fehlende Texturen von NTM Modernized werden ueber
  * {@code --existing-mod hbm_m} gefunden (build.forge.gradle.kts).
  */
 @Mod.EventBusSubscriber(modid = SpaceMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)

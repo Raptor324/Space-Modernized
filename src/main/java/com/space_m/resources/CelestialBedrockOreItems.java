@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Registrierung der Space-Bedrock-Erzstufen ({@link ItemCelestialBedrockOre}, 54 Sorten x 26 Grade = 1404 Items
  * {@code space_m:bedrock_ore_<grade>_<koerper>_<sorte>}) und der Bedrock-Erz-Fragmente der Materialien, die in
- * HBM-Modernized keine Fragment-Form haben (Original: zusaetzliche {@code FRAGMENT}-Autogen-Formen in NTM Space
+ * NTM Modernized keine Fragment-Form haben (Original: zusaetzliche {@code FRAGMENT}-Autogen-Formen in NTM Space
  * {@code Mats}, Item {@code bedrock_ore_fragment} mit Metadatum = Material-ID).
  *
  * <p>Creative-Tab 1:1 {@code getSubItems}: nur {@code BASE} im partsTab (NEI/JEI zeigt alle Stufen); die Fragmente

@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
  *
  * <p>Dazu {@code stone_resource} Metadatum {@code CONGLOMERATE} ({@code BlockResourceStone}, neu in NTM Space,
  * Material.rock 5.0/10.0, Textur {@code stone_resource.conglomerate}, droppt sich selbst): die
- * {@code OreLayer3D}-Lage von Mun, Ike und Minmus. HBM-Modernized hat nur die 1.7.10-Typen, daher unter dem
+ * {@code OreLayer3D}-Lage von Mun, Ike und Minmus. NTM Modernized hat nur die 1.7.10-Typen, daher unter dem
  * Namensschema {@code stone_resource_<typ>} (wie {@code stone_resource_calcium} von Duna).
  *
  * <p>Werte (Haerte/Widerstand) 1:1 aus {@code ModBlocks}; Texturen/Modelle/Beute unter {@code assets|data/space_m}

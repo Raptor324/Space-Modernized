@@ -20,7 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Die Space-Bedrock-Erzrezepte, die HBM-Modernized als Code-Tabellen fuehrt (keine JSON-Rezepttypen):
+ * Die Space-Bedrock-Erzrezepte, die NTM Modernized als Code-Tabellen fuehrt (keine JSON-Rezepttypen):
  * 1:1 NTM Space {@code ArcFurnaceRecipes} (11 je Sorte) und {@code ElectrolyserMetalRecipes} (2 je Sorte,
  * {@code makeBedrockOreProduct}). Zentrifuge, Kristallisator, Kombinations-/Pyro-Ofen und Schredder liegen als
  * Datapack-JSON unter {@code data/space_m/recipes/bedrock_ore/} (erzeugt von {@code scratchpad/sBO_gen.py}).

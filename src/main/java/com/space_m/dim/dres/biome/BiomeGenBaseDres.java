@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * nichts (kein Dekorator-Feature).
  *
  * <p><b>Sellafit-Metadaten:</b> Das Original faerbt {@code sellafield_slaked} ueber das Metadatum dunkler
- * ({@code colorMultiplier = HSB(0, 0, 1 - meta/15)}). HBM-Modernized bildet das als vier Bloecke ab
+ * ({@code colorMultiplier = HSB(0, 0, 1 - meta/15)}). NTM Modernized bildet das als vier Bloecke ab
  * ({@code sellafield_slaked}, {@code _slaked1..3}) mit {@code color_level} - dieselbe Zuordnung wie
  * {@code FalloutConfigJSON.sellafiteForLevel} (>= 8 -> slaked3, >= 5 -> slaked2, >= 2 -> slaked1), dazu die
  * positionsabhaengige Texturvariante des Originals ({@code getIcon(world, x, y, z)} =

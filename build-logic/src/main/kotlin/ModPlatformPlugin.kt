@@ -39,7 +39,7 @@ fun RepositoryHandler.strictMaven(
 }
 
 /**
- * Returns the root directory of a local HBM-Modernized clone if [hbm.local.path] is set
+ * Returns the root directory of a local NTM Modernized clone if [hbm.local.path] is set
  * in [local.properties], or null otherwise.
  */
 fun Project.hbmLocalPath(): File? {
@@ -55,7 +55,7 @@ fun Project.hbmLocalPath(): File? {
 }
 
 /**
- * Expected jar name of the local HBM-Modernized clone for [stonecutterProject], named the same
+ * Expected jar name of the local NTM Modernized clone for [stonecutterProject], named the same
  * way as its ModPlatformPlugin does: `hbm_m-<mod.version><mod.channel_tag>+<deps.minecraft>-<loader>.jar`.
  * Values come from `<clone>/gradle.properties`, overridden by `<clone>/versions/<project>/gradle.properties`.
  * Returns null if mod.version cannot be read.
@@ -74,18 +74,18 @@ fun hbmExpectedJarName(localRoot: File, stonecutterProject: String): String? {
 }
 
 /**
- * Task in the HBM-Modernized clone that writes the consumable jar into build/libs:
+ * Task in the NTM Modernized clone that writes the consumable jar into build/libs:
  * legacy Forge (MDG) puts the plain `jar` (mojmap) into build/devlibs and the SRG jar
  * from `reobfJar` into build/libs; NeoForge's `jar` goes straight to build/libs.
  */
-/** Pseudo group of the local HBM-Modernized jar (only served by the flat-dir repository). */
+/** Pseudo group of the local NTM Modernized jar (only served by the flat-dir repository). */
 const val HBM_LOCAL_GROUP = "hbm_local"
 
 fun hbmJarTask(stonecutterProject: String): String =
 	if (stonecutterProject.endsWith("-forge")) "reobfJar" else "jar"
 
 /**
- * Resolves the HBM-Modernized dependency:
+ * Resolves the NTM Modernized dependency:
  *  - exactly one local jar from `<hbm.local.path>/versions/<stonecutterProject>/build/libs/`
  *    (the one matching the clone's mod.version, else the newest) when [hbm.local.path] is set in [local.properties];
  *  - otherwise the Modrinth coordinates `maven.modrinth:hbms-nuclear-tech-modernized:<deps.hbm_m>`.
@@ -123,12 +123,12 @@ fun Project.hbmDependency(stonecutterProject: String): Any {
 		val chosen = exact ?: candidateJars.maxByOrNull { it.lastModified() }!!
 		if (exact == null) {
 			logger.warn(
-				"[Space-Modernized] No HBM-Modernized jar named '${expected ?: "?"}' in ${libsDir.absolutePath} " +
+				"[Space-Modernized] No NTM Modernized jar named '${expected ?: "?"}' in ${libsDir.absolutePath} " +
 				"(mod.version of the local clone). Using the newest jar instead: ${chosen.name}. " +
 				"Build the clone first (:$stonecutterProject:${hbmJarTask(stonecutterProject)})."
 			)
 		} else {
-			logger.lifecycle("[Space-Modernized] Using local HBM-Modernized jar: ${chosen.absolutePath}")
+			logger.lifecycle("[Space-Modernized] Using local NTM Modernized jar: ${chosen.absolutePath}")
 		}
 		if (candidateJars.size > 1) {
 			logger.info("[Space-Modernized] Ignoring ${candidateJars.size - 1} other jar(s) in ${libsDir.absolutePath}")
@@ -151,7 +151,7 @@ fun Project.hbmDependency(stonecutterProject: String): Any {
 	logger.warn(
 		"[Space-Modernized] hbm.local.path is set, but no usable jar was found in " +
 		"${libsDir.absolutePath}. Run './gradlew :$stonecutterProject:${hbmJarTask(stonecutterProject)}' in the " +
-		"HBM-Modernized clone, or clear hbm.local.path to use the Modrinth artifact. " +
+		"NTM Modernized clone, or clear hbm.local.path to use the Modrinth artifact. " +
 		"Falling back to Modrinth (deps.hbm_m=${prop("deps.hbm_m")})."
 	)
 	return "maven.modrinth:hbms-nuclear-tech-modernized:${prop("deps.hbm_m")}"
@@ -366,11 +366,14 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 		}
 	}
 
+	private fun ModPlatformExtension.releaseJarTaskName(): String =
+		if (loader.get() == "forge") "reobfJar" else jarTask.get()
+
 	private fun Project.registerBuildAndCollectTask(extension: ModPlatformExtension, modVersion: String) {
 		tasks.register<Copy>("buildAndCollect") {
 			group = "build"
 			from(
-				tasks.named(extension.jarTask.get()),
+				tasks.named(extension.releaseJarTaskName()),
 				tasks.named(extension.sourcesJarTask.get()),
 				tasks.named("javadocJar").get()
 			)
@@ -400,10 +403,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				dryRun = true
 			}
 
-			val isForge = loader == "forge"
-			val targetName = if (isForge) "reobfJar" else ext.jarTask.get()
-
-			val jarTask = tasks.named(targetName).map { it as Jar }
+			val jarTask = tasks.named(ext.releaseJarTaskName()).map { it as Jar }
 			val srcJarTask = tasks.named(ext.sourcesJarTask.get()).map { it as Jar }
 			tasks.withType<me.modmuss50.mpp.PublishModTask>().configureEach {
 				dependsOn(jarTask, srcJarTask)

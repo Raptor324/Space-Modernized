@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 /**
  * Erze auf Thatmo. Original: {@code CelestialBody.getMeta(world)} faellt auf Thatmo (Koerper ohne Dimension,
  * kein {@code Body}-Eintrag) auf Kerbin zurueck - {@code WorldGeneratorCelestial} setzt also die Kerbin-Varianten
- * (Stein-Textur) in das geloeschte Sellafit. Das sind die Erze von HBM-Modernized bzw. Vanilla; nur Nickel und
+ * (Stein-Textur) in das geloeschte Sellafit. Das sind die Erze von NTM Modernized bzw. Vanilla; nur Nickel und
  * Zink haben dort keine Kerbin-Form (Original {@code addAllExcept(ore_nickel, KERBIN)}) und kommen als
  * {@code ore_nickel_kerbin}/{@code ore_zinc_kerbin} hierher.
  */

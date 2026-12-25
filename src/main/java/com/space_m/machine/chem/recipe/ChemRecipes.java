@@ -25,7 +25,7 @@ import net.minecraft.world.level.material.Fluids;
 /**
  * Neue Rezepttypen von NTM Space (Original {@code SerializableRecipe}-Unterklassen mit Datei-Ueberschreibung
  * {@code config/hbmRecipes/hbm*.json}): {@code space_m:alkylation} ({@code AlkylationRecipes}), {@code space_m:cryo_distill}
- * ({@code CryoRecipes}), {@code space_m:vacuum_circuit} ({@code VacuumCircuitRecipes}). Wie in HBM-Modernized
+ * ({@code CryoRecipes}), {@code space_m:vacuum_circuit} ({@code VacuumCircuitRecipes}). Wie in NTM Modernized
  * (Hydrotreater, Reformer ...) datengetrieben: die Original-{@code registerDefaults()} liegen als JSON unter
  * {@code data/space_m/recipes/chem/...} und sind per Datenpaket aenderbar (ersetzt die Konfig-Dateien des Originals).
  */

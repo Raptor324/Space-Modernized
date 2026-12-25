@@ -9,7 +9,7 @@ import com.hbm_m.inventory.material.Mats;
 import com.hbm_m.inventory.material.NTMMaterial;
 
 /**
- * Die Materialien der Space-Bedrock-Erztabelle ({@link CelestialBedrockOre}), die weder HBM-Modernized noch
+ * Die Materialien der Space-Bedrock-Erztabelle ({@link CelestialBedrockOre}), die weder NTM Modernized noch
  * {@code SpaceMats} (R4-B) kennen. IDs, Ore-Dictionary-Namen ({@code OreDictManager.DictFrame}), Farben und
  * Autogen-Formen 1:1 NTM Space {@code Mats}:
  * {@code MAT_LAPIS} 2701, {@code MAT_QUARTZ} 1402 ("NetherQuartz"), {@code MAT_AUSTRALIUM} 13800,

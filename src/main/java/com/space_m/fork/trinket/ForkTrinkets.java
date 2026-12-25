@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
- * E11 (Nutzerentscheidung 2026-10-12, nur mit Addon): Sammelfiguren des NTM-Space-Zweigs, die HBM-Modernized nicht
+ * E11 (Nutzerentscheidung 2026-10-12, nur mit Addon): Sammelfiguren des NTM-Space-Zweigs, die NTM Modernized nicht
  * fuehrt (HBM-Enums {@code TrinketTypes} sind Master-Stand und werden nicht erweitert).
  *
  * <ul>

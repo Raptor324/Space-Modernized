@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
  * Effekt je Getraenk, Behaelter zurueck ({@code glass_empty} / {@code teacup_empty} / Glasflasche). Kein Flaschenoeffner
  * noetig ({@code makeGlass}: {@code requiresOpener = false}), 32 Ticks trinken.
  *
- * <p>Abweichung (technisch noetig): HBM-Modernizeds {@code ItemEnergy} kennt die drei Getraenke nicht (Effekte per
+ * <p>Abweichung (technisch noetig): NTM Modernizeds {@code ItemEnergy} kennt die drei Getraenke nicht (Effekte per
  * {@code this == ModItems.x} fest verdrahtet) - deshalb eigene Klasse im Addon mit identischem Ablauf.
  */
 public class ItemEnergyGlass extends Item {

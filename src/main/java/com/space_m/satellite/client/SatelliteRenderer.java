@@ -24,7 +24,7 @@ public final class SatelliteRenderer {
     private SatelliteRenderer() {}
 
     private static final ResourceLocation SATELLITE_TEXTURE = SpaceMod.id("textures/misc/space/satellite.png");
-    // SatelliteRailgun: RefStrings.MODID + ":textures/particle/shockwave.png" (in HBM-Modernized) und misc/space/flare.png
+    // SatelliteRailgun: RefStrings.MODID + ":textures/particle/shockwave.png" (in NTM Modernized) und misc/space/flare.png
     private static final ResourceLocation SHOCKWAVE = ResourceLocation.fromNamespaceAndPath("hbm_m", "textures/particle/shockwave.png");
     private static final ResourceLocation FLASH = SpaceMod.id("textures/misc/space/flare.png");
 

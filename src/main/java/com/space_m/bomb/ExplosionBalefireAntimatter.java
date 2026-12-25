@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Antimaterie-Zweig von NTM Space {@code ExplosionBalefire(x, y, z, world, rad, antimatter=true)} (der Space-Zweig hat die
- * Klasse um {@code antimatter} erweitert; HBM-Modernized kennt nur die normale Balefire-Spirale, daher eigene Klasse).
+ * Klasse um {@code antimatter} erweitert; NTM Modernized kennt nur die normale Balefire-Spirale, daher eigene Klasse).
  *
  * <p>Spirale wie im Original ({@code n}, {@code shell}, {@code leg}, {@code element}); je Saeule:
  * <ul>

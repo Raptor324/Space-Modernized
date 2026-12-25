@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  * zeigt zu 10 % "WORLD", sonst alle 0,5 s den Namen eines zufaelligen Gegenstands (Registry-ID; unbelegte ID ->
  * {@code STACKTRACE0x00<n>}).
  *
- * <p>Im Original haengt der Eintrag an {@code bobblehead} Metadatum 25 (Space-Reihenfolge: MICROWAVE). HBM-Modernized
+ * <p>Im Original haengt der Eintrag an {@code bobblehead} Metadatum 25 (Space-Reihenfolge: MICROWAVE). NTM Modernized
  * fuehrt den Wackelkopf-Typ im Stapel-NBT; angehaengt wird der Eintrag daher ueber den stapelabhaengigen Transformer
  * {@link com.space_m.fork.trinket.ForkTrinketHazards} (HBM-Wackelkopf Typ MICROWAVE).
  */

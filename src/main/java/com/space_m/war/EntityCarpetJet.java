@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
  * normale Bomber, Lebensdauer 150 Ticks, wirft zwischen Tick 10 und 70 alle 3 Ticks ein {@link EntityCarpetBomblet}
  * (Typ 9 = VNT-Explosion 4 mit Kreuzschaden 100) mit Streuung (wie Typ 0).
  *
- * <p>Abweichung (technisch): HBM-Modernized hat den Master-{@code EntityBomber} ohne Typ 9/Aussehen 10; das Addon
+ * <p>Abweichung (technisch): NTM Modernized hat den Master-{@code EntityBomber} ohne Typ 9/Aussehen 10; das Addon
  * kann dessen paketinterne Felder nicht setzen und bringt den Carpet-Jet daher als eigene Entity auf HBMs
  * {@link EntityPlaneBase} (gleiche Flugphysik, Lebenspunkte, Absturz, Chunk-Laden).
  */

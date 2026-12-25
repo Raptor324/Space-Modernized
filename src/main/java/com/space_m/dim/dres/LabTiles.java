@@ -6,7 +6,7 @@ import com.hbm_m.world.gen.nbt.BlockSelector;
 import net.minecraft.util.RandomSource;
 
 /**
- * 1:1 {@code com.hbm.world.gen.component.Component.LabTiles} von NTM Space (mit Rissanteil; HBM-Modernized hat nur
+ * 1:1 {@code com.hbm.world.gen.component.Component.LabTiles} von NTM Space (mit Rissanteil; NTM Modernized hat nur
  * die 1.7.10-Fassung ohne Parameter, paketintern): {@code tile_lab}, {@code tile_lab_cracked} bis 0.9,
  * {@code tile_lab_broken} darueber.
  */

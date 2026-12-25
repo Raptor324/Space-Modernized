@@ -9,7 +9,7 @@ import net.minecraft.network.FriendlyByteBuf;
  * Die Space-Erweiterung von {@code SatelliteBase} (NTM Space): Bahn- und Darstellungsdaten eines Satelliten im Orbit
  * (Inklination, Hoehe, Phase, Blinken, Besitzer, Farbe) plus die Bahnmathematik.
  *
- * <p>HBM-Modernized ({@code com.hbm_m.satellite.Satellite}) kennt diese Felder nicht und wird vom Addon nicht geaendert;
+ * <p>NTM Modernized ({@code com.hbm_m.satellite.Satellite}) kennt diese Felder nicht und wird vom Addon nicht geaendert;
  * sie liegen deshalb je Frequenz neben dem HBM-Satelliten ({@link SatelliteOrbitSavedData}, Wunsch W-R6C-1 fuer ein
  * Zusatzfeld in HBM). NBT-/Puffer-Schluessel 1:1 Original ({@code satInclination}, {@code satAltitude} ...).
  * Original-Klasse: SatelliteBase (Space-Felder)

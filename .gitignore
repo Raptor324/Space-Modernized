@@ -39,6 +39,7 @@ Thumbs.db
 .zcode
 AGENTS.md
 CHANGE_SUMMARY.md
-docs
+docs/*
+!docs/space_banner.png
 .agents
 .settings/

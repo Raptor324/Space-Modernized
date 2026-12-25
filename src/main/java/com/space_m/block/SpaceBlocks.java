@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 /**
  * Bloecke des Addons (Original: die 147 neuen Felder in {@code com.hbm.blocks.ModBlocks} von NTM Space).
  *
- * <p>Registry-ID = Original-{@code setBlockName("...")} (wie in HBM-Modernized), damit {@code space_gap.py}
+ * <p>Registry-ID = Original-{@code setBlockName("...")} (wie in NTM Modernized), damit {@code space_gap.py}
  * und Lang-Werkzeug die Zuordnung finden. Eintraege nur mit kleinen Einfuegungen ergaenzen (mehrere Agenten).
  *
  * <p>Helfer:

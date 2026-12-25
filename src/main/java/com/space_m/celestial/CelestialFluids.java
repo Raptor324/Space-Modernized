@@ -16,7 +16,7 @@ import net.minecraft.world.level.material.Fluids;
 /**
  * Fluid-Kennungen der Himmelskoerper-Traits. Das Original haelt {@code FluidType}-Objekte ({@code Fluids.EVEAIR} ...);
  * hier stehen Registry-IDs, weil die 62 Space-Fluide erst in R4 ueber {@code HbmFluidApi} angelegt werden
- * (Namensraum {@code space_m}, Pfad = Original-Feldname klein). Fluide, die HBM-Modernized schon hat, liegen unter
+ * (Namensraum {@code space_m}, Pfad = Original-Feldname klein). Fluide, die NTM Modernized schon hat, liegen unter
  * {@code hbm_m} ({@code EARTHAIR} des Space-Zweigs = {@code AIR} des Masters = {@code hbm_m:air}).
  *
  * <p>Alle Abfragen sind null-/registrierungssicher: ein (noch) nicht registriertes Fluid hat keine Traits und die
@@ -25,7 +25,7 @@ import net.minecraft.world.level.material.Fluids;
 public final class CelestialFluids {
     private CelestialFluids() {}
 
-    // ── HBM-Modernized ──
+    // ── NTM Modernized ──
     public static final ResourceLocation NONE = hbm("none");
     public static final ResourceLocation WATER = SpaceEnvironment.HBM_WATER;
     /** Original {@code Fluids.EARTHAIR} (Master: {@code AIR}). */

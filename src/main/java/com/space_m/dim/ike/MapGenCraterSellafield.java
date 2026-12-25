@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link #rock}. {@code range} bleibt der MapGenBase-Standard 8 ({@code setSize} wird fuer Ike nicht aufgerufen).
  *
  * <p>Auf Ike ({@code ChunkProviderIke.sellafield}): {@code new MapGenCrater(WorldConfig.radfreq / 10)},
- * Mitte {@code sellafield} (Metadatum 0), Rand {@code sellafield_slaked}. HBM-Modernized hat die Klasse nur als
+ * Mitte {@code sellafield} (Metadatum 0), Rand {@code sellafield_slaked}. NTM Modernized hat die Klasse nur als
  * Oberwelt-Carver ({@code com.hbm_m.world.gen.terrain.MapGenCrater}, Wueste, fest {@code radfreq}); im Planeten-Puffer
  * laeuft deshalb diese Fassung.
  */

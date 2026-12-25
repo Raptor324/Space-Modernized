@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * R4-B: Ore-Dictionary-Eintraege von NTM Space ({@code OreDictManager}, Space-Zuwachs) als Item-Tags im Schema von
- * HBM-Modernized: {@code hbm_m:oredict/<praefix>/<material>} (Praefix/Material in snake_case, z. B.
+ * NTM Modernized: {@code hbm_m:oredict/<praefix>/<material>} (Praefix/Material in snake_case, z. B.
  * {@code plateTripleStainlessSteel} -> {@code hbm_m:oredict/plate_triple/stainless_steel}). Jeder DictFrame-Name
  * zaehlt (Curium-242 = {@code curium242} + {@code cm242}). Erzeugt im Datagen ({@code SpaceTagProviders}).
  */

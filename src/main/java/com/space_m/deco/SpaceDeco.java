@@ -43,7 +43,7 @@ import net.minecraft.world.level.material.PushReaction;
  *   <li>{@code primed_log}, {@code eu_log}, {@code bf_log}, {@code lattice_log} ({@link BlockLogNT}, 0.5/2.5, Holz, blockTab).</li>
  *   <li>{@code flesh_block}, {@code charred_flesh_block}, {@code carbonized_flesh_block} ({@link MeltedFlesh}, blockTab).
  *       {@code flesh_fluid} ist im Original auskommentiert.</li>
- *   <li>{@code geysir_volcanic} ({@link BlockGeysirVolcanic}); {@code geysir_chlorine}/{@code geysir_nether} hat HBM-Modernized.</li>
+ *   <li>{@code geysir_volcanic} ({@link BlockGeysirVolcanic}); {@code geysir_chlorine}/{@code geysir_nether} hat NTM Modernized.</li>
  *   <li>{@code block_nickel}, {@code block_osmiridium} ({@code BlockBeaconable}, Material.iron 5/10, Metall, blockTab):
  *       Tag {@code minecraft:beacon_base_blocks}, OreDict {@code blockNickelPure}/{@code blockOsmiridium}.</li>
  *   <li>{@code fence_gate} ({@link BlockFenceGate}) + Gegenstand {@code fence_gate} ({@link ItemFenceGate}).</li>
@@ -53,11 +53,11 @@ import net.minecraft.world.level.material.PushReaction;
  * </ul>
  *
  * <p>{@code statue_elb}, {@code statue_elb_g}, {@code statue_elb_w} sind im Original nur deklarierte Felder ohne
- * Zuweisung/Registrierung (nur {@code statue_elb_f} existiert, in HBM-Modernized portiert) - nichts zu portieren.
+ * Zuweisung/Registrierung (nur {@code statue_elb_f} existiert, in NTM Modernized portiert) - nichts zu portieren.
  *
  * <p>Zaehl-Hinweis (space_gap): {@code BlockStepEffect} ist im Space-Zweig nur eine Umsortierung der
  * HBM-Bloecke ({@code frozen_dirt}, {@code waste_planks}, {@code block_meteor_*}, {@code ore_gneiss_*} ...), die
- * HBM-Modernized bereits hat; kein Space-Block nutzt die Klasse.
+ * NTM Modernized bereits hat; kein Space-Block nutzt die Klasse.
  */
 // Original-Klasse: BlockStepEffect
 public final class SpaceDeco {

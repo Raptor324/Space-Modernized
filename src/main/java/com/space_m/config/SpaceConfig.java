@@ -7,7 +7,7 @@ package com.space_m.config;
  * stammen aus {@code loadFromConfig} des Originals (bei Abweichung Feld/Ladewert gilt der Ladewert, z.B.
  * {@code nickelSpawn} 12, {@code mineralSpawn} 4, {@code bedrockCadmiumSpawn} 400).
  *
- * <p>Speicherung wie HBM-Modernized: JSON ohne Fremdbibliothek ({@link SpaceConfigStore}),
+ * <p>Speicherung wie NTM Modernized: JSON ohne Fremdbibliothek ({@link SpaceConfigStore}),
  * {@code config/space_m/common.json} und {@code config/space_m/client.json}, global (nicht pro Welt).
  *
  * <p><b>Bewusst entfallen (technisch noetig):</b>

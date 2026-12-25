@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  * {@code BlockOre.vanillaMap}: auf welchen Koerpern ein Erz vorkommt (Tooltip "Can be found on").
  *
  * <p>Original: ein Erzblock mit Metadatum je Koerper. Im Port gibt es je Erz mehrere Bloecke: die Kerbin-Variante
- * von HBM-Modernized ({@code hbm_m:<x>_ore}, {@code _deepslate}, teils {@code ore_<x>}) bzw. Vanilla und die
+ * von NTM Modernized ({@code hbm_m:<x>_ore}, {@code _deepslate}, teils {@code ore_<x>}) bzw. Vanilla und die
  * Koerper-Varianten des Addons ({@code space_m:<erz>_<koerper>}, {@link PlanetOres}). Alle gehoeren zum selben
  * Original-Erz und zeigen denselben Tooltip. Deepslate-Erze gibt es erst ab 1.17 - sie gelten als dasselbe Erz.
  */
@@ -134,7 +134,7 @@ public final class OreLocations {
         vanilla("ore_diamond", "diamond_ore", "deepslate_diamond_ore");
         vanilla(COAL, "coal_ore", "deepslate_coal_ore");
 
-        // Kerbin-Varianten in HBM-Modernized (Port-Namen)
+        // Kerbin-Varianten in NTM Modernized (Port-Namen)
         hbm("ore_uranium", "uranium_ore", "uranium_ore_deepslate");
         hbm("ore_thorium", "thorium_ore", "thorium_ore_deepslate");
         hbm("ore_titanium", "titanium_ore", "titanium_ore_deepslate");

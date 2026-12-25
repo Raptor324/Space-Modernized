@@ -41,7 +41,7 @@ public final class SpaceEntities {
 
     private SpaceEntities() {}
 
-    /** {@code builder.build(id)} - Name wie in HBM-Modernized ({@code ModEntities}). */
+    /** {@code builder.build(id)} - Name wie in NTM Modernized ({@code ModEntities}). */
     public static <T extends net.minecraft.world.entity.Entity> RegistrySupplier<EntityType<T>> register(
             String name, Supplier<EntityType.Builder<T>> builder) {
         return ENTITIES.register(name, () -> builder.get().build(SpaceMod.MOD_ID + ":" + name));
